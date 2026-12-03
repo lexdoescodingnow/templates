@@ -59,7 +59,11 @@
   .hint-button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 3px; margin-top: 5px; background: transparent; border: 0; font-size: .87rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
   .hint-button::before { content: "?"; display: grid; place-items: center; width: 16px; height: 16px; font: bold 12px/1 Georgia,serif; border: 1px solid currentColor; border-radius: 50%; }
   .hint-list { margin: 7px 0 8px; padding: 0 0 0 19px; font-size: .93rem; line-height: 1.5; }
-  .replay { border: 0; background: transparent; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+  .replay { display: block; border: 0; background: transparent; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+  .main-action + .replay { margin-top: 7px; }
+  .previous { border-top: 1px solid #d6bfca; margin-top: 13px; font-size: .83rem; color: #654a5b; }
+  .previous summary { cursor: pointer; padding: 14px 0 8px; }
+  .previous p { font-family: var(--mono); font-weight: bold; margin: 7px 0; }
   .hint-list li+li { margin-top: 6px; }
   .error { color: #8a2438; margin: 8px 0 0; font-size: .93rem; line-height: 1.45; }
   .error:empty, .hint-list:empty, [hidden] { display: none !important; }
@@ -109,7 +113,7 @@
     <section class="poster" aria-labelledby="game-title">
       <p class="eyebrow">The birthday edition</p>
       <h1 id="game-title">Password</h1>
-      <p class="premise">There’s a present on the line. Guess each Leaf password to earn a digit for the padlock.</p>
+      <p class="premise">There’s a present on the line. Three Leaf passwords open each padlock. Start with the lock marked 1.</p>
       <canvas class="parcel" width="450" height="230" aria-hidden="true"></canvas>
     </section>
     <div class="card-wrap"><article class="card" aria-labelledby="clue">
@@ -278,11 +282,153 @@ const locks = [
       ],
       "reveal": "Seven letters in Coconut. That’s 7 for the cat who shares a name with Dustin and Noah’s ship."
     }
+  ],
+  [
+    {
+      "category": "The family business",
+      "prompt": "Long before Kenny talked Andy into buying him a boat, which retail fortune was he heir to?",
+      "answer": "PriceMart",
+      "aliases": [
+        "the PriceMart fortune"
+      ],
+      "digit": 9,
+      "hints": [
+        "It’s the name of a shop. The second half is Mart.",
+        "The first half is what Kenny rarely needs to check on a label."
+      ],
+      "reveal": "Count the letters on the shop sign. PRICE has five and MART has four. Together they give you 9."
+    },
+    {
+      "category": "The toast",
+      "prompt": "Jude and Toby have twins at home. What would you pour for a birthday toast to match their ship flavour?",
+      "answer": "Champagne",
+      "aliases": [
+        "a glass of champagne"
+      ],
+      "digit": 2,
+      "hints": [
+        "Think bubbles, a cork and a pair of flutes.",
+        "It begins with CH and comes from a region of France."
+      ],
+      "reveal": "Champagne for Jude and Toby. Their twins give this wheel its 2."
+    },
+    {
+      "category": "Last one in",
+      "prompt": "Tsubasa’s other half is an Olympic swimmer. What three-letter name goes on his locker?",
+      "answer": "Ren",
+      "aliases": [
+        "Tanaka Ren",
+        "Ren Tanaka"
+      ],
+      "digit": 3,
+      "hints": [
+        "Their ship flavour is Fudge.",
+        "His surname is Tanaka. His given name rhymes with ten."
+      ],
+      "reveal": "R · E · N. Three letters on the locker give you 3."
+    }
+  ],
+  [
+    {
+      "category": "Behind the badge",
+      "prompt": "Jake looks after Leaf’s content. His husband River is chief of which department?",
+      "answer": "Security",
+      "aliases": [
+        "chief security officer",
+        "Leaf security",
+        "the security department",
+        "head of security"
+      ],
+      "digit": 8,
+      "hints": [
+        "His team would want to know about a missing access badge.",
+        "Jake and River have two different C-suite titles. River’s is CSO."
+      ],
+      "reveal": "Eight letters in SECURITY. River’s department gives you 8."
+    },
+    {
+      "category": "From the wings",
+      "prompt": "If Adrian drew his ship flavour on the Leafies host’s dressing-room door, which fruit would he draw?",
+      "answer": "Lemon",
+      "digit": 5,
+      "hints": [
+        "That’s Shane picking up the microphone at the Bellingham Theatre.",
+        "Their flavour is the yellow citrus fruit you’d squeeze over a pancake."
+      ],
+      "reveal": "Lemon for Adrian and Shane. Five letters in their ship flavour give this wheel its 5."
+    },
+    {
+      "category": "The call sheet",
+      "prompt": "Kota knows me as his other half. EVERYTHIS know me as their leader. What’s my given name?",
+      "answer": "Yuki",
+      "aliases": [
+        "Kobayashi Yuki",
+        "Yuki Kobayashi"
+      ],
+      "digit": 4,
+      "hints": [
+        "Kota and I share the ship flavour Honey.",
+        "My surname is Kobayashi, and my given name starts with Y."
+      ],
+      "reveal": "Y · U · K · I. Four letters in the leader’s given name make 4."
+    }
+  ],
+  [
+    {
+      "category": "The snack rider",
+      "prompt": "Malachi’s skates are packed. Haoyu has room for one bag of his favourite crisps. Which brand should he grab?",
+      "answer": "Doritos",
+      "aliases": [
+        "Dorito",
+        "Doritos chips",
+        "Doritos crisps",
+        "a bag of Doritos"
+      ],
+      "digit": 7,
+      "hints": [
+        "Think of triangular tortilla chips.",
+        "The name on the bag starts with DOR and ends with OS."
+      ],
+      "reveal": "Seven letters on Malachi’s bag of Doritos. The first wheel of the encore goes to 7."
+    },
+    {
+      "category": "The mic check",
+      "prompt": "One PUMPKING member could record birthday messages in all his bandmates’ voices. Whose stage name goes on the microphone?",
+      "answer": "Billy",
+      "aliases": [
+        "Gyeon Seunghwan",
+        "Seunghwan Gyeon",
+        "Seunghwan",
+        "Billy the Puppet"
+      ],
+      "digit": 8,
+      "hints": [
+        "His mic has glow-in-the-dark stickers.",
+        "He borrowed his stage name from the puppet in Saw."
+      ],
+      "reveal": "Billy can imitate all eight members’ speaking voices. That party trick earns an 8."
+    },
+    {
+      "category": "Birthday cake",
+      "prompt": "Jake and River already have a thread with a birthday-worthy title. What word is missing from ‘___ Chocolate Cake’?",
+      "answer": "Triple",
+      "aliases": [
+        "Triple Chocolate",
+        "Triple Chocolate Cake"
+      ],
+      "digit": 3,
+      "hints": [
+        "The missing word tells you how much chocolate the baker had in mind.",
+        "Single, double…"
+      ],
+      "reveal": "Triple Chocolate Cake. Triple gives you 3 for the last wheel. Save Sara a slice!"
+    }
   ]
 ];
 
 const prompts = locks.flat();
-const storageKey = 'leaf-birthday-password-' + locks.map(lock => lock.map(q => q.answer + q.digit).join('-')).join('.');
+const originalKey = 'leaf-birthday-password-' + locks[0].map(q => q.answer + q.digit).join('-');
+const storageKey = 'leaf-birthday-password-multilock-v1';
 const panel = document.querySelector('#panel');
 const strip = document.querySelector('#strip');
 const wheels = document.querySelector('#wheels');
@@ -292,10 +438,11 @@ const state = { index: 0, screen: 'question', hints: 0 };
 
 function restore() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem(originalKey));
     if (!saved || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= prompts.length) return;
-    if (!['question', 'correct', 'code'].includes(saved.screen)) return;
-    if (saved.screen === 'code' && !isLastWheel(saved.index)) return;
+    if (!['question', 'correct', 'code', 'finish'].includes(saved.screen)) return;
+    if (['code', 'finish'].includes(saved.screen) && !isLastWheel(saved.index)) return;
+    if (saved.screen === 'finish' && locationOf(saved.index).lock < 2) return;
     state.index = saved.index;
     state.screen = saved.screen;
     state.hints = Math.min(prompts[state.index].hints.length, Math.max(0, Number.isInteger(saved.hints) ? saved.hints : 0));
@@ -443,39 +590,66 @@ function showCorrect(q, wheel) {
   panel.append(digit, node('p', 'explain', q.reveal), next);
 }
 
+function nextLock(lock) {
+  const next = action('Play for padlock ' + (lock + 2));
+  next.addEventListener('click', () => move('question', state.index + 1));
+  return next;
+}
+
+function secondary(label, onClick) {
+  const button = node('button', 'replay', label);
+  button.type = 'button';
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function showFinish(lock) {
+  heading('All your padlocks solved', 'Happy birthday, Sara!');
+  panel.append(node('p', 'explain', 'One last thread to untangle, and the present is yours.'));
+  for (let i = 0; i <= lock; i++) {
+    panel.append(node('p', 'label', 'Padlock ' + (i + 1)), numberDisplay(locks[i].map(q => q.digit), 'final-code'));
+  }
+  if (lock === 2) panel.append(secondary('Found a fourth padlock? Play the encore', () => move('question', state.index + 1)));
+  panel.append(secondary('Play again', () => { state.hints = 0; move('question', 0); }));
+}
+
 function showCode(lock) {
-  const last = lock === locks.length - 1;
-  heading(last ? 'All passwords solved' : 'Combination earned', last ? 'Happy birthday, Sara!' : 'Open padlock ' + (lock + 1) + '!');
-  const instructions = last ? 'Set the wheels from left to right. One last thread to untangle, and the present is yours.' : 'Set these wheels from left to right, then play for the next lock.';
-  panel.append(node('p', 'explain', instructions));
-  for (let i = last ? 0 : lock; i <= lock; i++) {
-    if (locks.length > 1) panel.append(node('p', 'label', 'Padlock ' + (i + 1)));
-    panel.append(numberDisplay(locks[i].map(q => q.digit), 'final-code'));
-  }
-  if (!last) {
-    const next = action('Play for padlock ' + (lock + 2));
-    next.addEventListener('click', () => move('question', state.index + 1));
-    panel.append(next);
+  if (lock === locks.length - 1) { showFinish(lock); return; }
+  heading('Combination earned', 'Open padlock ' + (lock + 1) + '!');
+  const direction = 'Set the three wheels from left to right.';
+  panel.append(node('p', 'explain', direction), numberDisplay(locks[lock].map(q => q.digit), 'final-code'));
+  if (lock === 2) {
+    panel.append(node('p', 'explain', 'Look at the string. Is there a fourth padlock?'), nextLock(lock),
+      secondary('That was my last padlock', () => move('finish')));
   } else {
-    const replay = node('button', 'replay', 'Play again');
-    replay.type = 'button';
-    replay.addEventListener('click', () => { state.hints = 0; move('question', 0); });
-    panel.append(replay);
+    panel.append(nextLock(lock));
   }
+}
+
+function earlierCodes(lock) {
+  const details = node('details', 'previous');
+  details.append(node('summary', '', 'Earlier combinations'));
+  for (let i = 0; i < lock; i++) {
+    details.append(node('p', '', 'Padlock ' + (i + 1) + ' · ' + locks[i].map(q => q.digit).join('')));
+  }
+  panel.append(details);
 }
 
 function render(focus = false) {
   const { lock, wheel } = locationOf(state.index);
   const q = prompts[state.index];
   panel.replaceChildren();
-  strip.hidden = state.screen === 'code';
+  const combinationScreen = state.screen === 'code' || state.screen === 'finish';
+  strip.hidden = combinationScreen;
   const total = locks[lock].length;
-  cardLabel.textContent = locks.length > 1 ? 'Padlock ' + (lock + 1) + ' / ' + locks.length : 'Clue card';
-  counter.textContent = state.screen === 'code' ? 'Unlocked' : 'Round ' + String(wheel + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  cardLabel.textContent = lock === 3 ? 'Encore · Padlock 4' : 'Padlock ' + (lock + 1);
+  counter.textContent = combinationScreen ? 'Unlocked' : 'Clue ' + String(wheel + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
   updateWheels(lock, wheel);
   if (state.screen === 'question') showQuestion(q);
   if (state.screen === 'correct') showCorrect(q, wheel);
   if (state.screen === 'code') showCode(lock);
+  if (state.screen === 'finish') showFinish(lock);
+  if (lock > 0 && !combinationScreen) earlierCodes(lock);
   if (focus) document.querySelector('#clue').focus();
 }
 
