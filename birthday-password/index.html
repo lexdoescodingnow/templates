@@ -113,14 +113,14 @@
     <section class="poster" aria-labelledby="game-title">
       <p class="eyebrow">The birthday edition</p>
       <h1 id="game-title">Password</h1>
-      <p class="premise">There’s a present on the line. Three Leaf passwords open each padlock. Start with the lock marked 1.</p>
+      <p class="premise">Three unnumbered padlocks stand between you and your present. Solve three Leaf clues per round, then try the combination on the closed locks until one opens.</p>
       <canvas class="parcel" width="450" height="230" aria-hidden="true"></canvas>
     </section>
     <div class="card-wrap"><article class="card" aria-labelledby="clue">
       <header class="card-head"><span class="brandline"><span class="burst" aria-hidden="true">✷</span><span id="card-label">Clue card</span></span><span class="serial" id="counter"></span></header>
       <noscript><p class="panel">Enable JavaScript to play the birthday game.</p></noscript>
       <div id="panel" class="panel" tabindex="-1"></div>
-      <div class="strip" id="strip"><span class="progress-label">Your padlock</span><div class="wheels" id="wheels"></div></div>
+      <div class="strip" id="strip"><span class="progress-label">Your combination</span><div class="wheels" id="wheels"></div></div>
     </article></div>
   </div>
   <footer class="footer"><span>Leaf Entertainment Universe</span><i aria-hidden="true"></i></footer>
@@ -372,57 +372,6 @@ const locks = [
       ],
       "reveal": "Y · U · K · I. Four letters in the leader’s given name make 4."
     }
-  ],
-  [
-    {
-      "category": "The snack rider",
-      "prompt": "Malachi’s skates are packed. Haoyu has room for one bag of his favourite crisps. Which brand should he grab?",
-      "answer": "Doritos",
-      "aliases": [
-        "Dorito",
-        "Doritos chips",
-        "Doritos crisps",
-        "a bag of Doritos"
-      ],
-      "digit": 7,
-      "hints": [
-        "Think of triangular tortilla chips.",
-        "The name on the bag starts with DOR and ends with OS."
-      ],
-      "reveal": "Seven letters on Malachi’s bag of Doritos. The first wheel of the encore goes to 7."
-    },
-    {
-      "category": "The mic check",
-      "prompt": "One PUMPKING member could record birthday messages in all his bandmates’ voices. Whose stage name goes on the microphone?",
-      "answer": "Billy",
-      "aliases": [
-        "Gyeon Seunghwan",
-        "Seunghwan Gyeon",
-        "Seunghwan",
-        "Billy the Puppet"
-      ],
-      "digit": 8,
-      "hints": [
-        "His mic has glow-in-the-dark stickers.",
-        "He borrowed his stage name from the puppet in Saw."
-      ],
-      "reveal": "Billy can imitate all eight members’ speaking voices. That party trick earns an 8."
-    },
-    {
-      "category": "Birthday cake",
-      "prompt": "Jake and River already have a thread with a birthday-worthy title. What word is missing from ‘___ Chocolate Cake’?",
-      "answer": "Triple",
-      "aliases": [
-        "Triple Chocolate",
-        "Triple Chocolate Cake"
-      ],
-      "digit": 3,
-      "hints": [
-        "The missing word tells you how much chocolate the baker had in mind.",
-        "Single, double…"
-      ],
-      "reveal": "Triple Chocolate Cake. Triple gives you 3 for the last wheel. Save Sara a slice!"
-    }
   ]
 ];
 
@@ -439,12 +388,21 @@ const state = { index: 0, screen: 'question', hints: 0 };
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem(originalKey));
-    if (!saved || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= prompts.length) return;
+    if (!saved || !Number.isInteger(saved.index) || saved.index < 0) return;
     if (!['question', 'correct', 'code', 'finish'].includes(saved.screen)) return;
+    // Players who continued past the original nine clues have earned all three codes.
+    const last = prompts.length - 1;
+    if (saved.index > last && saved.index <= last + 3) {
+      state.index = last;
+      state.screen = 'code';
+      save();
+      return;
+    }
+    if (saved.index > last) return;
     if (['code', 'finish'].includes(saved.screen) && !isLastWheel(saved.index)) return;
-    if (saved.screen === 'finish' && locationOf(saved.index).lock < 2) return;
+    if (saved.screen === 'finish' && saved.index !== last) return;
     state.index = saved.index;
-    state.screen = saved.screen;
+    state.screen = saved.screen === 'finish' ? 'code' : saved.screen;
     state.hints = Math.min(prompts[state.index].hints.length, Math.max(0, Number.isInteger(saved.hints) ? saved.hints : 0));
   } catch { /* Play in memory when storage is unavailable. */ }
 }
@@ -590,47 +548,34 @@ function showCorrect(q, wheel) {
   panel.append(digit, node('p', 'explain', q.reveal), next);
 }
 
-function nextLock(lock) {
-  const next = action('Play for padlock ' + (lock + 2));
+function showCode(round) {
+  const final = round === locks.length - 1;
+  heading(final ? 'Final combination' : 'Combination earned', final ? 'Happy birthday, Sara!' : 'Which lock will it open?');
+  panel.append(numberDisplay(locks[round].map(q => q.digit), 'final-code'));
+  const instructions = [
+    'Set the wheels from left to right. Try this code on each closed padlock until one opens.',
+    'Try this code on the padlocks still closed. When one clicks open, you’re ready for the last round.',
+    'Try this code on your last closed padlock. Then untangle the string and open your present!'
+  ];
+  panel.append(node('p', 'explain', instructions[round]));
+  if (final) {
+    earlierCodes(round);
+    const replay = node('button', 'replay', 'Play again');
+    replay.type = 'button';
+    replay.addEventListener('click', () => { state.hints = 0; move('question', 0); });
+    panel.append(replay);
+    return;
+  }
+  const next = action('Play round ' + (round + 2));
   next.addEventListener('click', () => move('question', state.index + 1));
-  return next;
-}
-
-function secondary(label, onClick) {
-  const button = node('button', 'replay', label);
-  button.type = 'button';
-  button.addEventListener('click', onClick);
-  return button;
-}
-
-function showFinish(lock) {
-  heading('All your padlocks solved', 'Happy birthday, Sara!');
-  panel.append(node('p', 'explain', 'One last thread to untangle, and the present is yours.'));
-  for (let i = 0; i <= lock; i++) {
-    panel.append(node('p', 'label', 'Padlock ' + (i + 1)), numberDisplay(locks[i].map(q => q.digit), 'final-code'));
-  }
-  if (lock === 2) panel.append(secondary('Found a fourth padlock? Play the encore', () => move('question', state.index + 1)));
-  panel.append(secondary('Play again', () => { state.hints = 0; move('question', 0); }));
-}
-
-function showCode(lock) {
-  if (lock === locks.length - 1) { showFinish(lock); return; }
-  heading('Combination earned', 'Open padlock ' + (lock + 1) + '!');
-  const direction = 'Set the three wheels from left to right.';
-  panel.append(node('p', 'explain', direction), numberDisplay(locks[lock].map(q => q.digit), 'final-code'));
-  if (lock === 2) {
-    panel.append(node('p', 'explain', 'Look at the string. Is there a fourth padlock?'), nextLock(lock),
-      secondary('That was my last padlock', () => move('finish')));
-  } else {
-    panel.append(nextLock(lock));
-  }
+  panel.append(next);
 }
 
 function earlierCodes(lock) {
   const details = node('details', 'previous');
   details.append(node('summary', '', 'Earlier combinations'));
   for (let i = 0; i < lock; i++) {
-    details.append(node('p', '', 'Padlock ' + (i + 1) + ' · ' + locks[i].map(q => q.digit).join('')));
+    details.append(node('p', '', 'Round ' + (i + 1) + ' · ' + locks[i].map(q => q.digit).join('')));
   }
   panel.append(details);
 }
@@ -639,16 +584,15 @@ function render(focus = false) {
   const { lock, wheel } = locationOf(state.index);
   const q = prompts[state.index];
   panel.replaceChildren();
-  const combinationScreen = state.screen === 'code' || state.screen === 'finish';
+  const combinationScreen = state.screen === 'code';
   strip.hidden = combinationScreen;
   const total = locks[lock].length;
-  cardLabel.textContent = lock === 3 ? 'Encore · Padlock 4' : 'Padlock ' + (lock + 1);
-  counter.textContent = combinationScreen ? 'Unlocked' : 'Clue ' + String(wheel + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  cardLabel.textContent = 'Round ' + (lock + 1) + ' of ' + locks.length;
+  counter.textContent = combinationScreen ? 'Code ready' : 'Clue ' + String(wheel + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
   updateWheels(lock, wheel);
   if (state.screen === 'question') showQuestion(q);
   if (state.screen === 'correct') showCorrect(q, wheel);
   if (state.screen === 'code') showCode(lock);
-  if (state.screen === 'finish') showFinish(lock);
   if (lock > 0 && !combinationScreen) earlierCodes(lock);
   if (focus) document.querySelector('#clue').focus();
 }
