@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#301833">
+<meta name="robots" content="noindex,nofollow">
+<title>Password · The Birthday Edition | Leaf Entertainment</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #301833;
+    --paper: #fff3df;
+    --pink: #ff918f;
+    --lilac: #d6bbe3;
+    --mono: "Courier Prime", "Courier New", monospace;
+    --sans: "DM Sans", "Avenir Next", Arial, sans-serif;
+    --display: "DM Serif Text", Georgia, "Times New Roman", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(#f2c1c7 0.7px, transparent 0.85px); background-size: 5px 5px; opacity: .045; }
+  main { max-width: 1200px; padding: 0 clamp(20px, 4.8vw, 68px); margin: 0 auto; }
+  .mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 82px; border-bottom: 1px solid #79556e; }
+  .station { display: inline-flex; align-items: center; gap: 11px; font: bold 16px/1.2 var(--sans); letter-spacing: -.035em; }
+  .leaf { width: 24px; height: 16px; display: inline-block; background: var(--pink); border-radius: 100% 0 100% 0; position: relative; transform: rotate(-12deg); }
+  .leaf::after { content: ""; position: absolute; inset: 55% 11% auto 17%; height: 1.5px; background: var(--ink); transform: rotate(-27deg); }
+  .air, .eyebrow, .serial, .progress-label, .brandline, .label { font: 700 .72rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .air { display: flex; align-items: center; gap: 8px; color: var(--pink); }
+  .air::before { content: ""; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+  .stage { display: grid; grid-template-columns: minmax(0,1.03fr) minmax(0,1fr); align-items: center; gap: clamp(28px,5vw,84px); min-height: min(730px, calc(100svh - 110px)); padding: clamp(42px,8vh,90px) 0; }
+  .poster { position: relative; min-width: 0; align-self: center; }
+  .eyebrow { color: var(--pink); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; display: inline-block; width: 32px; border-top: 3px double currentColor; }
+  h1 { font: 900 italic clamp(4.25rem,8.55vw,7.1rem)/.94 var(--display); letter-spacing: -.092em; color: var(--paper); text-shadow: 2px 3px var(--ink), 4px 5px #d77282; margin: 0 0 22px -.05em; }
+  .premise { font-size: clamp(.96rem,1.4vw,1.09rem); line-height: 1.58; max-width: 355px; color: #f0dfeb; margin: 0; }
+  .parcel { display: block; width: min(100%, 440px); height: auto; aspect-ratio: 450 / 230; margin: 16px 0 0 -2%; }
+  .card-wrap { position: relative; isolation: isolate; margin: 4px 7px 9px 0; }
+  .card-wrap::before, .card-wrap::after { content: ""; position: absolute; z-index: -1; inset: 6px -6px -6px 6px; background: var(--lilac); border: 2px solid var(--ink); border-radius: 13px; transform: rotate(1.1deg); }
+  .card-wrap::before { inset: 11px -8px -10px 9px; transform: rotate(2.1deg); background: #cf7081; }
+  .card { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .card-head { background: var(--lilac); color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px clamp(20px,3vw,38px); border-bottom: 2px solid var(--ink); }
+  .brandline { display: flex; align-items: center; gap: 8px; }
+  .burst { font: bold 23px/.8 Georgia,serif; }
+  .serial { letter-spacing: .04em; }
+  .panel { padding: clamp(22px,3.5vw,41px) clamp(20px,3vw,38px) 23px; }
+  .panel:focus { outline: none; }
+  .topic { font-size: .75rem; letter-spacing: .16em; line-height: 1.35; color: #794253; margin: 0 0 10px; }
+  h2 { margin: 0 0 22px; font: bold clamp(1.85rem,2.7vw,2.5rem)/1.12 var(--display); letter-spacing: -.055em; text-wrap: pretty; }
+  .label { display: block; margin-bottom: 8px; font-size: .7rem; }
+  input { width: 100%; border: 1.5px solid #967c88; border-radius: 5px; background: #fffaf0; color: var(--ink); padding: 13px 15px; font: 1.05rem/1.35 var(--sans); }
+  input::placeholder { color: #786574; }
+  button { cursor: pointer; color: var(--ink); font-family: var(--sans); touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #8b4c92; outline-offset: 3px; }
+  .main-action { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--pink); border: 1.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink); border-radius: 5px; font-size: 1rem; font-weight: 750; padding: 13px 16px; margin-top: 12px; min-height: 47px; }
+  .main-action:hover { background: #ffa4a0; }
+  .main-action:active { transform: translateY(2px); box-shadow: 0 1px var(--ink); }
+  .arrow { font-size: 1.28em; line-height: 1; }
+  .hint-button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 3px; margin-top: 5px; background: transparent; border: 0; font-size: .87rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .hint-button::before { content: "?"; display: grid; place-items: center; width: 16px; height: 16px; font: bold 12px/1 Georgia,serif; border: 1px solid currentColor; border-radius: 50%; }
+  .hint-list { margin: 7px 0 8px; padding: 0 0 0 19px; font-size: .93rem; line-height: 1.5; }
+  .replay { border: 0; background: transparent; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+  .hint-list li+li { margin-top: 6px; }
+  .error { color: #8a2438; margin: 8px 0 0; font-size: .93rem; line-height: 1.45; }
+  .error:empty, .hint-list:empty, [hidden] { display: none !important; }
+  .strip { border-top: 1px dashed #9c8394; margin: 0; padding: 18px clamp(20px,3vw,38px); background: #f5e6d4; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .progress-label { color: #604558; font-size: .67rem; }
+  .wheels { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+  .wheel { display: grid; place-items: center; height: 31px; min-width: 25px; padding: 0 3px; border-radius: 4px; background: #eee0d0; border: 1px solid #a88e98; color: #755a6b; font: 700 16px/1 var(--mono); }
+  .wheel.filled { color: #fff3df; background: var(--ink); border-color: var(--ink); }
+  .explain { font-size: 1rem; line-height: 1.55; margin: 0 0 16px; }
+  .digit { display: inline-grid; place-items: center; background: var(--ink); color: var(--paper); border-radius: 9px; min-width: 64px; min-height: 74px; font: bold 46px/1 var(--mono); margin: 0 0 8px; }
+  .final-code { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
+  .final-code .digit { min-width: 46px; min-height: 58px; font-size: 34px; }
+  .footer { border-top: 1px solid #79556e; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #d6bdd0; font: .72rem/1.5 var(--mono); padding: 16px 0 24px; }
+  .footer i { display: block; width: 40px; height: 8px; background: repeating-linear-gradient(115deg, var(--pink) 0 2px,transparent 2px 5px); }
+  @media(max-width:760px) {
+    .stage { grid-template-columns: 1fr; gap: 24px; min-height: auto; max-width: 520px; margin: 0 auto; padding: 29px 0 35px; }
+    .mast { min-height: 57px; }
+    .poster { padding-right: 90px; }
+    .eyebrow { margin-bottom: 6px; font-size: .62rem; }
+    h1 { font-size: clamp(3.4rem,11vw,4.6rem); margin-bottom: 14px; text-shadow: 1px 2px var(--ink), 3px 4px #d77282; }
+    .premise { max-width: 330px; font-size: .92rem; line-height: 1.43; }
+    .parcel { position: absolute; width: 142px; right: -9px; top: 1px; margin: 0; transform: rotate(4deg); z-index: -1; }
+    .poster { isolation: isolate; }
+    .panel { padding-bottom: 15px; }
+    .card-head { padding-top: 11px; padding-bottom: 11px; }
+    .footer { padding-top: 13px; }
+  }
+  @media(max-width:440px) {
+    main { padding-inline: 17px; }
+    .poster { padding-right: 0; }
+    .premise { max-width: 100%; }
+    .parcel { width: 108px; top: -1px; right: -2px; }
+    .strip { padding-block: 15px; }
+    .stage { gap: 20px; padding-top: 21px; }
+  }
+  @media(max-width:345px) {
+    .parcel { width: 78px; top: 6px; }
+    .card-head, .panel, .strip { padding-inline: 16px; }
+    .station { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="mast"><div class="station"><span class="leaf" aria-hidden="true"></span>Leaf Entertainment</div><span class="air">On air</span></header>
+  <div class="stage">
+    <section class="poster" aria-labelledby="game-title">
+      <p class="eyebrow">The birthday edition</p>
+      <h1 id="game-title">Password</h1>
+      <p class="premise">There’s a present on the line. Guess each Leaf password to earn a digit for the padlock.</p>
+      <canvas class="parcel" width="450" height="230" aria-hidden="true"></canvas>
+    </section>
+    <div class="card-wrap"><article class="card" aria-labelledby="clue">
+      <header class="card-head"><span class="brandline"><span class="burst" aria-hidden="true">✷</span><span id="card-label">Clue card</span></span><span class="serial" id="counter"></span></header>
+      <noscript><p class="panel">Enable JavaScript to play the birthday game.</p></noscript>
+      <div id="panel" class="panel" tabindex="-1"></div>
+      <div class="strip" id="strip"><span class="progress-label">Your padlock</span><div class="wheels" id="wheels"></div></div>
+    </article></div>
+  </div>
+  <footer class="footer"><span>Leaf Entertainment Universe</span><i aria-hidden="true"></i></footer>
+</main>
+<script>
+function drawParcel(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const width = 450, height = 230;
+  const scale = Math.max(2, Math.min(4, (canvas.clientWidth || width) * (window.devicePixelRatio || 1) / width));
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const ink = '#351a3c', pink = '#f38b9e', peach = '#ffbea8', cream = '#fff0cb', lilac = '#c5a5ec';
+  function fill(d, colour) {
+    ctx.fillStyle = colour;
+    ctx.fill(new Path2D(d));
+  }
+  function line(d, colour, weight) {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = weight;
+    ctx.stroke(new Path2D(d));
+  }
+  function paper(d, colour) {
+    fill(d, colour);
+    line(d, ink, 3);
+  }
+  function twine(d, weight = 4.2) {
+    line(d, ink, weight + 2);
+    line(d, cream, weight);
+    ctx.setLineDash([1, 5]);
+    line(d, '#b27c79', weight * .36);
+    ctx.setLineDash([]);
+  }
+  function star(x, y, r, colour) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(r / 10, r / 10);
+    fill('M0 -12 Q1 -2 9 0 Q2 1 0 11 Q-2 2 -9 0 Q-1 -2 0 -12 Z', colour);
+    ctx.restore();
+  }
+  function seedPattern(face, matrix, colour) {
+    ctx.save();
+    ctx.clip(new Path2D(face));
+    ctx.transform(...matrix);
+    for (let row = -1; row < 7; row++) {
+      for (let col = -1; col < 9; col++) {
+        const x = col * 27 + (row % 2) * 13, y = row * 22;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((col + row) % 2 ? -.27 : .2);
+        fill('M-5 1 Q-5 -4 0 -6 Q1 -1 -5 1 Z M-4 3 Q1 -2 6 0 Q3 4 -4 3 Z', colour);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Each face has its own print angle, like one folded sheet of wrapping paper.
+  const lid = 'M81 86 L218 35 L349 66 L211 123 Z';
+  const front = 'M81 86 L211 123 L210 210 L81 168 Z';
+  const side = 'M211 123 L349 66 L347 153 L210 210 Z';
+  paper(front, pink);
+  seedPattern(front, [1,.29,0,1,81,86], '#ce6886');
+  paper(side, '#b891d9');
+  seedPattern(side, [1,-.41,0,1,211,123], '#946eb3');
+  paper(lid, peach);
+  seedPattern(lid, [1,.25,-.7,.47,81,86], '#e89990');
+  line('M85 91 L206 125 M215 125 L344 72', cream, 1.1);
+  line('M85 161 L89 164 L89 155 M200 198 L205 203 L205 194 M340 146 L341 151 L333 153', ink, 1.2);
+  line('M85 95 L118 145 L83 164 M347 74 L313 128 L345 151', 'rgba(65,26,68,.4)', 1.3);
+  line('M89 98 L119 143 M318 127 L343 146', 'rgba(255,233,206,.65)', 1.1);
+
+  // Two wraps meet at a bow, another catches the lock against the front fold.
+  twine('M145 185 Q146 142 146 104 Q178 89 211 79 Q247 66 282 51');
+  twine('M143 64 Q178 72 211 79 L281 94 Q283 137 279 180');
+  twine('M82 130 Q141 150 210 170 Q279 144 348 111', 3.7);
+  twine('M84 133 Q147 156 210 173 Q273 148 347 116', 2.2);
+  twine('M210 78 C193 61 163 51 166 62 C170 74 199 76 210 78', 3.3);
+  twine('M212 78 C216 64 243 41 252 47 C263 54 238 74 212 78', 3.4);
+  twine('M211 79 C221 89 242 85 248 94 C251 99 250 102 257 101', 3.1);
+  twine('M210 80 C197 81 193 94 179 94 C172 94 170 99 174 102', 3.1);
+  paper('M206 76 Q208 72 213 75 L216 79 Q214 84 209 83 L206 80 Z', cream);
+
+  // The little graduated ridges suggest combination wheels even at phone size.
+  ctx.save();
+  ctx.translate(147, 152);
+  ctx.rotate(.15);
+  const arch = 'M-10 4 L-10 -9 C-10 -26 14 -26 14 -9 L14 3';
+  line(arch, ink, 9);
+  line(arch, '#f7d9dc', 5);
+  line('M-10 -6 L-10 -11 Q-10 -18 -4 -19', cream, 1.5);
+  paper('M-16 -1 L17 -1 Q22 -1 22 5 L22 32 Q22 38 16 39 L-15 39 Q-21 39 -21 33 L-21 6 Q-21 0 -16 -1 Z', '#f7a660');
+  line('M-17 4 Q-17 2 -12 2 L15 2', cream, 1.8);
+  fill('M-20 29 L21 29 L21 33 Q21 38 15 38 L-14 38 Q-20 38 -20 32 Z', '#dc7869');
+  ctx.fillStyle = ink;
+  ctx.fillRect(-17, 10, 35, 17);
+  for (const x of [-15, -4, 7]) {
+    ctx.fillStyle = '#c7a6cf';
+    ctx.fillRect(x, 11, 8, 15);
+    ctx.fillStyle = '#7c557e';
+    ctx.fillRect(x, 11, 8, 3);
+    ctx.fillRect(x, 23, 8, 3);
+    ctx.fillStyle = cream;
+    ctx.fillRect(x + 2, 17.5, 4, 2);
+  }
+  ctx.restore();
+  star(63, 66, 10, cream);
+  star(365, 43, 12, lilac);
+  star(381, 139, 7, peach);
+  star(73, 179, 4.5, lilac);
+  line('M48 93 L58 91 M50 98 L55 96 M356 165 L361 170 M359 160 L367 162', '#f8aaac', 1.4);
+}
+
+// Each password earns the wheel described in its reveal.
+const locks = [
+  [
+    {
+      "category": "On the menu",
+      "prompt": "Freddie and Ollie traded an entire Italian menu for one new ship flavour. What’s on the label now?",
+      "answer": "Milk",
+      "digit": 4,
+      "hints": [
+        "Think of something you’d keep in the fridge door.",
+        "Four letters. It goes in tea, on cereal, or straight into a glass."
+      ],
+      "reveal": "M · I · L · K. Four letters on Freddie and Ollie’s new label, so this wheel goes to 4."
+    },
+    {
+      "category": "The group photo",
+      "prompt": "Minseo, Jiyong, Kijoon and Jian are in position for a CREEM CHEESE photo. Who’s missing?",
+      "answer": "Bảo",
+      "aliases": [
+        "Bao",
+        "Trần Bảo",
+        "Bảo Trần"
+      ],
+      "digit": 5,
+      "hints": [
+        "Four are in the frame. You need the fifth member’s given name.",
+        "His family name is Trần. His three-letter given name starts with B."
+      ],
+      "reveal": "Bảo makes five in the group photo. Set this wheel to 5."
+    },
+    {
+      "category": "Double billing",
+      "prompt": "Dustin and Noah share my name. At Kai and Journey’s place, I’m the one with whiskers. What am I called?",
+      "answer": "Coconut",
+      "aliases": [
+        "Coconut the cat",
+        "the cat Coconut"
+      ],
+      "digit": 7,
+      "hints": [
+        "A ship flavour in one house, a cat in the other.",
+        "The name starts with COCO and ends with something you can crack."
+      ],
+      "reveal": "Seven letters in Coconut. That’s 7 for the cat who shares a name with Dustin and Noah’s ship."
+    }
+  ]
+];
+
+const prompts = locks.flat();
+const storageKey = 'leaf-birthday-password-' + locks.map(lock => lock.map(q => q.answer + q.digit).join('-')).join('.');
+const panel = document.querySelector('#panel');
+const strip = document.querySelector('#strip');
+const wheels = document.querySelector('#wheels');
+const cardLabel = document.querySelector('#card-label');
+const counter = document.querySelector('#counter');
+const state = { index: 0, screen: 'question', hints: 0 };
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= prompts.length) return;
+    if (!['question', 'correct', 'code'].includes(saved.screen)) return;
+    if (saved.screen === 'code' && !isLastWheel(saved.index)) return;
+    state.index = saved.index;
+    state.screen = saved.screen;
+    state.hints = Math.min(prompts[state.index].hints.length, Math.max(0, Number.isInteger(saved.hints) ? saved.hints : 0));
+  } catch { /* Play in memory when storage is unavailable. */ }
+}
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* The current round still works. */ }
+}
+
+function locationOf(index) {
+  let wheel = index;
+  for (let lock = 0; lock < locks.length; lock++) {
+    if (wheel < locks[lock].length) return { lock, wheel };
+    wheel -= locks[lock].length;
+  }
+}
+
+function isLastWheel(index) {
+  const { lock, wheel } = locationOf(index);
+  return wheel === locks[lock].length - 1;
+}
+
+function normalise(answer) {
+  return answer.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+}
+
+function node(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+
+function heading(kicker, title) {
+  const heading = node('h2', '', title);
+  heading.id = 'clue';
+  heading.tabIndex = -1;
+  panel.append(node('p', 'topic brandline', kicker), heading);
+  return heading;
+}
+
+function action(label) {
+  const button = node('button', 'main-action', label);
+  button.type = 'button';
+  const arrow = node('span', 'arrow', '→');
+  arrow.setAttribute('aria-hidden', 'true');
+  button.append(arrow);
+  return button;
+}
+
+function move(screen, index = state.index) {
+  if (index !== state.index) state.hints = 0;
+  state.index = index;
+  state.screen = screen;
+  save();
+  render(true);
+}
+
+function numberDisplay(value, className) {
+  const el = node('div', className);
+  el.setAttribute('role','img');
+  el.setAttribute('aria-label', 'Padlock code ' + value.join(', '));
+  value.forEach(digit => el.append(node('span', 'digit', digit)));
+  return el;
+}
+
+function updateWheels(lock, wheel) {
+  wheels.replaceChildren();
+  const display = locks[lock].map((round, i) => (i < wheel || (i === wheel && state.screen !== 'question')) ? String(round.digit) : null);
+  display.forEach(value => wheels.append(node('span', 'wheel' + (value === null ? '' : ' filled'), value ?? '·')));
+  wheels.setAttribute('role', 'img');
+  wheels.setAttribute('aria-label', 'Wheels in order: ' + display.map(v => v ?? 'unsolved').join(', '));
+}
+
+function showQuestion(q) {
+  heading(q.category, q.prompt);
+  const form = node('form');
+  form.noValidate = true;
+  const label = node('label', 'label', 'Your password');
+  label.htmlFor = 'guess';
+  const guess = node('input');
+  guess.id = 'guess';
+  guess.type = 'text';
+  guess.autocomplete = 'off';
+  guess.spellcheck = false;
+  guess.enterKeyHint = 'go';
+  guess.placeholder = 'Type your guess…';
+  guess.maxLength = 160;
+  const error = node('p', 'error');
+  error.id = 'feedback';
+  error.setAttribute('role','status');
+  guess.setAttribute('aria-describedby', error.id);
+  const submit = action('Check password');
+  submit.type = 'submit';
+  form.append(label, guess, error, submit);
+
+  const hintList = node('ol', 'hint-list');
+  hintList.id = 'hints';
+  hintList.setAttribute('aria-label', 'Clues');
+  hintList.setAttribute('aria-live', 'polite');
+  const hintButton = node('button', 'hint-button');
+  hintButton.type = 'button';
+  hintButton.setAttribute('aria-controls', hintList.id);
+  function refreshHints() {
+    while (hintList.children.length < state.hints) {
+      hintList.append(node('li', '', q.hints[hintList.children.length]));
+    }
+    hintButton.textContent = state.hints ? 'Give me another hint' : 'Give me a hint';
+    hintButton.hidden = state.hints >= q.hints.length;
+  }
+  hintButton.addEventListener('click', () => {
+    if (state.hints >= q.hints.length) return;
+    state.hints++;
+    save();
+    refreshHints();
+    if (hintButton.hidden) guess.focus();
+  });
+  refreshHints();
+  guess.addEventListener('input', () => {
+    error.textContent = '';
+    guess.removeAttribute('aria-invalid');
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const value = normalise(guess.value);
+    if (value && [q.answer, ...(q.aliases || [])].some(alias => normalise(alias) === value)) {
+      move('correct');
+      return;
+    }
+    error.textContent = value ? 'That one didn’t click. Try another guess.' : 'Type a password to try this wheel.';
+    guess.setAttribute('aria-invalid', 'true');
+    guess.focus();
+    if (value) guess.select();
+  });
+  panel.append(form, hintList, hintButton);
+}
+
+function showCorrect(q, wheel) {
+  heading('Password accepted', q.answer);
+  const digit = node('span', 'digit', q.digit);
+  digit.setAttribute('aria-label', 'Wheel ' + (wheel + 1) + ': ' + q.digit);
+  const next = action(isLastWheel(state.index) ? 'See the combination' : 'Next password');
+  next.addEventListener('click', () => isLastWheel(state.index) ? move('code') : move('question', state.index + 1));
+  panel.append(digit, node('p', 'explain', q.reveal), next);
+}
+
+function showCode(lock) {
+  const last = lock === locks.length - 1;
+  heading(last ? 'All passwords solved' : 'Combination earned', last ? 'Happy birthday, Sara!' : 'Open padlock ' + (lock + 1) + '!');
+  const instructions = last ? 'Set the wheels from left to right. One last thread to untangle, and the present is yours.' : 'Set these wheels from left to right, then play for the next lock.';
+  panel.append(node('p', 'explain', instructions));
+  for (let i = last ? 0 : lock; i <= lock; i++) {
+    if (locks.length > 1) panel.append(node('p', 'label', 'Padlock ' + (i + 1)));
+    panel.append(numberDisplay(locks[i].map(q => q.digit), 'final-code'));
+  }
+  if (!last) {
+    const next = action('Play for padlock ' + (lock + 2));
+    next.addEventListener('click', () => move('question', state.index + 1));
+    panel.append(next);
+  } else {
+    const replay = node('button', 'replay', 'Play again');
+    replay.type = 'button';
+    replay.addEventListener('click', () => { state.hints = 0; move('question', 0); });
+    panel.append(replay);
+  }
+}
+
+function render(focus = false) {
+  const { lock, wheel } = locationOf(state.index);
+  const q = prompts[state.index];
+  panel.replaceChildren();
+  strip.hidden = state.screen === 'code';
+  const total = locks[lock].length;
+  cardLabel.textContent = locks.length > 1 ? 'Padlock ' + (lock + 1) + ' / ' + locks.length : 'Clue card';
+  counter.textContent = state.screen === 'code' ? 'Unlocked' : 'Round ' + String(wheel + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  updateWheels(lock, wheel);
+  if (state.screen === 'question') showQuestion(q);
+  if (state.screen === 'correct') showCorrect(q, wheel);
+  if (state.screen === 'code') showCode(lock);
+  if (focus) document.querySelector('#clue').focus();
+}
+
+restore();
+render();
+drawParcel(document.querySelector('.parcel'));
+
+</script>
+</body>
+</html>
