@@ -1,8 +1,10 @@
 # Lex’s template collection
 
-[All forum-ready collections](forum-posts/README.md) · [Download the complete forum-post pack](forum-posts.zip) · [Corrections and verification](forum-posts/AUDIT.md)
+**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** to browse by flavour, find either character, preview a design and copy its JCink posting code. The directory includes ship collections, the Leafie Awards, iMessage, FaceTime, Petal and Traitors.
 
-950 supported designs across 61 themed collections. Every design in the forum masterposts appears as a rendered preview above its complete copyable code. Larger collections also have numbered post parts.
+[Collection masterposts](forum-posts/README.md) · [Download the complete forum-post pack](forum-posts.zip) · [Corrections and verification](forum-posts/AUDIT.md)
+
+The original forum-post pack covers 950 designs across 61 themed collections. Every design in the forum masterposts appears as a rendered preview above its complete copyable code. Larger collections also have numbered post parts.
 
 Bingsu is listed as two separate sets: [Thaw — 15 current designs](bingsu/README.md) and [Legacy — 11 earlier designs](bingsu/LEGACY.md). Bread is also separated into [Second Rise — 15 current designs](bread/README.md) and [Legacy — 27 earlier designs](bread/LEGACY.md). The citrus generations are now [Clementine — 15 Softlight designs for Siwoo & Yuseop](clementine/README.md) and [Tangerine — 15 original designs for Arthur & Nate](tangerine/README.md). Macadamia is separated into [Orchard — 15 newer designs](macadamia/README.md) and [Legacy — 11 older designs](macadamia/LEGACY.md), both for Journey & Kai. Oats has [Millhouse — 15 newer designs](oats/README.md) and [Legacy / Harvest — 15 older designs](oats/LEGACY.md), both for Chen & Song. Sake has [Brew — 15 newer designs](sake/README.md) and [Legacy — 11 older designs](sake/LEGACY.md), both for Jett & Miles. Together these make 66 entries in the forum collection index.
 
@@ -27,3 +29,7 @@ The [standalone stylesheet repair](forum-posts/STYLESHEET-REPAIR.md) updates Bob
 [Cucumber · Cool Current](cucumber/README.md) adds 15 original designs for Tao & Zhiyuan, with an [editable preview](cucumber/cucumber-collection-preview.html), [forum masterpost](forum-posts/cucumber-forum-masterpost.txt), and [complete download](cucumber/cucumber-collection.zip).
 
 [Lychee · Orchard Glass](lychee/README.md) includes five threads, five comms and five buds for Jinho & Suho. [Editable preview](lychee/lychee-collection-preview.html) · [Forum masterpost](forum-posts/lychee-forum-masterpost.txt)
+
+## Maintaining the directory
+
+After adding or renaming a template in a collection masterpost, run `node directory/build.cjs` and commit the updated `directory/catalogue.json` alongside the source. The directory reads posting code directly from the masterposts and standalone snippets.

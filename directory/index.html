@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Template directory · The Leaf Archive</title>
+  <meta name="description" content="Explore the Leaf archive of JCink templates. Find a ship, preview a design and copy its forum-ready code.">
+  <link rel="stylesheet" href="style.css">
+  <script src="source.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 21c1-4 4-8 8-12m-6 8C1 10 7 4 20 3c-1 11-5 17-14 14Z"/><path d="M9 13v-3m2 1 4-1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M3 4h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v14h-6a4 4 0 0 0-3 2 4 4 0 0 0-3-2H3Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="thread" viewBox="0 0 24 24"><path d="m5 18 1-5L16 3a2 2 0 0 1 3 3L9 16l-4 2Zm8-12 4 4M4 21h16"/></symbol>
+    <symbol id="comms" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4Z"/><path d="M8 8h8m-8 4h5"/></symbol>
+    <symbol id="bud" viewBox="0 0 24 24"><path d="M12 21v-8m0 4C6 18 3 14 3 9c6 0 9 3 9 8Zm0-4c0-6 4-9 9-9 0 6-3 9-9 9Z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3 1-4.5 4.4 1 6.3-5.5-3-5.5 3 1-6.3L3 9.7l6.3-1Z"/></symbol>
+  </svg>
+  <a class="skip" href="#collection">Skip to templates</a>
+  <header class="topbar">
+    <div class="wrap topline">
+      <a class="brand" href="./"><span class="brand-icon"><svg class="icon"><use href="#leaf"/></svg></span>The Leaf Archive</a>
+      <a class="repo" href="https://github.com/lexdoescodingnow/templates">GitHub <svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="masthead" aria-labelledby="page-title">
+      <div><div class="archive-stat" id="archive-stat"></div><h1 id="page-title">Template <em>directory</em></h1>
+        <p>Find a flavour, preview a design and copy its forum-ready code.</p>
+      </div>
+      <img class="botanical" src="botanical.svg" alt="">
+    </section>
+    <section class="controls" aria-label="Find templates">
+      <div class="searchbox">
+        <svg class="icon"><use href="#search"/></svg>
+        <input id="query" type="search" placeholder="Search flavours, characters or designs…" aria-label="Search flavours, characters or designs" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+        <kbd id="shortcut" aria-hidden="true">/</kbd>
+        <button id="clear-query" class="icon-button" aria-label="Clear search" hidden><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Template format"></div>
+    </section>
+    <p id="search-status" class="sr-only" role="status"></p>
+    <div class="archive">
+      <aside class="sidebar" aria-label="Browse collections">
+        <div class="sidebar-head"><span class="heading-label">Collections</span><span class="counter" id="group-count"></span></div>
+        <div class="switcher" role="group" aria-label="Collection category">
+          <button data-scope="all" aria-pressed="true">All</button>
+          <button data-scope="ship" aria-pressed="false">Ships</button>
+          <button data-scope="special" aria-pressed="false">Specials</button>
+        </div>
+        <label class="sr-only" for="mobile-group">Choose a collection</label>
+        <select id="mobile-group"></select>
+        <nav class="group-list" id="groups" aria-label="Alphabetical collections"></nav>
+      </aside>
+      <section class="collection" id="collection" aria-labelledby="collection-title" tabindex="-1">
+        <div id="collection-header"><p>Loading the directory…</p></div>
+        <div id="designs"></div>
+      </section>
+    </div>
+    <noscript><p>This directory uses JavaScript for search and copying. <a href="../forum-posts/README.md">Browse the collection files</a>.</p></noscript>
+  </main>
+  <footer class="wrap"><span>The Leaf Archive</span><nav aria-label="Related forum resources"><a href="../forum-posts/characters/character-directory-v2-preview.html">Character PI lookup</a><a href="../forum-posts/directory/template-directory-preview.html">Forum ship links</a><a href="#page-title" id="back-to-top">Back to top ↑</a></nav></footer>
+  <dialog id="viewer" aria-labelledby="viewer-name">
+    <header class="viewer-header">
+      <div><p class="eyebrow" id="viewer-group"></p><h2 id="viewer-name">Template</h2></div>
+      <button class="icon-button close-dialog" aria-label="Close template" id="close-viewer"><svg class="icon"><use href="#close"/></svg></button>
+    </header>
+    <div class="viewer-tools">
+      <div class="view-modes" role="group" aria-label="Template view">
+        <button id="show-preview" aria-pressed="true">Preview</button>
+        <button id="show-code" aria-pressed="false">Forum code</button>
+      </div>
+      <div class="viewer-actions"><button id="preview-theme" class="theme-toggle" aria-pressed="false">Dark preview</button><button id="viewer-copy" class="copy-button"></button></div>
+    </div>
+    <div id="viewer-content"></div>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

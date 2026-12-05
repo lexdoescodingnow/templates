@@ -1,6 +1,8 @@
 # Forum-ready template collection
 
-950 distinct templates across 66 collections. Each live preview keeps its sample writing and is immediately followed by a native forum code box with concise writing markers.
+**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** for individual ship templates, event templates and social layouts.
+
+The table below lists 950 distinct templates across 66 collection entries. Each live preview keeps its sample writing and is immediately followed by a native forum code box with concise writing markers.
 
 Open `index.html` for the searchable collection index. Copy each collection’s `.txt` masterpost into the forum editor. The `.html` files are browser previews, not forum posting code. Larger collections also have numbered post parts, each below 45,000 characters. Use the parts in order if the forum rejects a long masterpost.
 
