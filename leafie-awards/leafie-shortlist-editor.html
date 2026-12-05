@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortlist editor | The Leafie Awards</title>
+<link rel="stylesheet" href="leafie-shortlist-standalone-v1.css">
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #f5f2ea;
+  --paper: #fffcf5;
+  --ink: #252a24;
+  --muted: #5e655b;
+  --rule: #cbc8b9;
+  --pine: #30483c;
+  --foil: #b1a16d;
+}
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.5 'DM Sans', 'Segoe UI', sans-serif; }
+.studio { box-sizing: border-box; width: min(1300px, 100%); margin: 0 auto; padding: 0 clamp(14px, 3.5vw, 50px) 44px; }
+.studio h1, .studio h2.studio-title { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.studio h1 { font-size: clamp(36px, 6vw, 66px); line-height: 1.06; letter-spacing: -.052em; }
+.studio-title { font-size: clamp(24px, 3vw, 31px); line-height: 1.15; letter-spacing: -.04em; }
+.mast { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: clamp(26px,4vw,52px) 0 20px; border-bottom: 1px solid var(--pine); }
+.imprint { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; color: var(--pine); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.imprint:before { content: ''; display: block; width: 17px; height: 9px; border-radius: 0 95% 0 95%; border: 1px solid currentColor; transform: rotate(-29deg); }
+.studio button, .studio input, .studio select, .studio textarea { box-sizing: border-box; font: inherit; }
+.copy-post { border: 1px solid var(--pine); border-radius: 3px; background: var(--pine); color: #fffdf3; padding: 10px 18px; font-weight: 650 !important; cursor: pointer; }
+.copy-post:hover { background: #20382c; }
+.studio :is(input, button, select, summary, a, textarea):focus-visible { outline: 3px solid #92752f; outline-offset: 3px; }
+.copy-status { margin: 0; color: var(--pine); font-size: 14px; }
+.copy-status:not(:empty) { padding-top: 8px; }
+fieldset { min-inline-size: 0; }
+.picker { margin: 24px 0; padding: 0; border: 0; }
+.picker legend { padding: 0 0 9px; font-size: 14px; font-weight: 650; }
+.options { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.option { position: relative; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 3px 10px; padding: 10px 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+.option .count { font: 31px/1 Georgia, serif; }
+.option .design { line-height: 1.2; font-size: 13px; font-weight: 550; }
+.option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.option:has(input:checked) { color: #fffdf3; background: var(--pine); border-color: var(--pine); }
+.option:has(input:focus-visible) { outline: 3px solid #92752f; outline-offset: 2px; }
+.columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(292px, .55fr); align-items: start; gap: clamp(16px, 2.7vw, 38px); }
+.panel { min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 12px; }
+.mode { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+.mode select { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 5px; cursor: pointer; }
+.stage { overflow: hidden; box-sizing: border-box; padding: clamp(6px, 1.7vw, 24px); border: 1px solid #cbc4b4; border-radius: 3px; background: #e7e1d2; }
+html[color-mode="dark"] .stage { background: #242922; border-color: #3c443b; }
+@media(prefers-color-scheme: dark) { html:not([color-mode]) .stage { background: #242922; border-color: #3c443b; } }
+.jump { display: none; }
+.field-note { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.field { display: grid; gap: 4px; font-size: 13px; font-weight: 600; margin: 0 0 11px; }
+.field :is(input, textarea), .code-output { width: 100%; min-width: 0; border: 1px solid #abae9f; border-radius: 3px; padding: 7px 9px; background: #fffdf7; color: var(--ink); font-weight: 400; font-size: 15px; }
+.field textarea { min-height: 92px; resize: vertical; }
+.field .help { color: var(--muted); font-size: 12px; font-weight: 400; }
+.nominee { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); column-gap: 9px; margin: 10px 0 0; padding: 7px 0 0; border: 0; border-top: 1px solid var(--rule); }
+.nominee[hidden] { display: none; }
+.nominee legend { padding: 0 8px 0 0; color: var(--pine); font-size: 12px; font-weight: 650; }
+.reply-fields { margin: 10px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
+.reply-fields legend { padding: 0 10px 0 0; font: 22px/1.2 Georgia,serif; }
+.copy-end { margin: 4px 0 0; }
+.code-box { margin-top: 14px; }
+.code-box summary { width: fit-content; cursor: pointer; color: var(--pine); font-size: 14px; }
+.code-output { display: block; margin: 8px 0 0; min-height: 150px; resize: vertical; font: 12px/1.5 Consolas,monospace !important; }
+noscript p { padding: 8px 10px; border: 1px solid var(--rule); }
+@media(max-width: 830px) {
+  .columns { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .jump { display: inline-block; border: 0; background: transparent; padding: 4px 0; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px !important; }
+  .panel-head { flex-wrap: wrap; }
+  .stage { padding: 4px; }
+  .mode { margin-left: auto; }
+}
+@media(max-width: 400px) {
+  .option { flex-direction: column; align-items: flex-start; align-content: flex-start; }
+  .stage { padding: 0; }
+  .mode { gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main class="studio">
+<header class="mast">
+  <div><p class="imprint">The Leafie Awards</p><h1>Shortlist editor</h1></div>
+  <button type="button" class="copy-post">Copy posting code</button>
+</header>
+<p class="copy-status" id="status-top" role="status"></p>
+<noscript><p>Enable JavaScript to edit the shortlist here, or copy a design from the <a href="leafie-shortlist-forum-masterpost.txt">forum masterpost</a>.</p></noscript>
+<fieldset class="picker"><legend>Number of nominees</legend><div class="options" id="options"></div></fieldset>
+<div class="columns">
+  <section class="panel" aria-labelledby="preview-title">
+    <div class="panel-head">
+      <h2 class="studio-title" id="preview-title" tabindex="-1">Preview</h2>
+      <label class="mode">Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <button type="button" class="jump" data-target="edit-title">Edit fields</button>
+    </div>
+    <div class="stage" id="preview"></div>
+  </section>
+  <section class="panel" aria-labelledby="edit-title">
+    <div class="panel-head"><h2 class="studio-title" id="edit-title" tabindex="-1">Edit shortlist</h2><button type="button" class="jump" data-target="preview-title">View preview</button></div>
+    <p class="field-note">Empty fields use examples in the preview and editable placeholders in your posting code.</p>
+    <form id="form">
+      <label class="field">Award category<input id="award" type="text" placeholder="Award category"></label>
+      <div id="nominees"></div>
+      <fieldset class="reply-fields"><legend>Thread reply</legend>
+        <label class="field">Character name<input id="author" type="text" placeholder="Character name"></label>
+        <label class="field">Profile link<input id="profile" type="url" placeholder="https://"></label>
+        <label class="field">Reply<textarea id="reply"></textarea><span class="help">Leave a blank line between paragraphs. You can use [b], [i] and [u].</span></label>
+      </fieldset>
+    </form>
+    <button type="button" class="copy-post copy-end">Copy posting code</button>
+    <p class="copy-status" id="status-end" role="status"></p>
+    <details class="code-box" id="code-box"><summary>View posting code</summary><textarea class="code-output" id="code" aria-label="JCink posting code" readonly spellcheck="false"></textarea></details>
+  </section>
+</div>
+</main>
+<script src="shortlist-markup.js"></script>
+<script>
+(() => {
+  const { designs, render } = window.LeafieShortlist;
+  const byId = id => document.getElementById(id);
+  const fields = byId('form');
+  const code = byId('code');
+  const options = byId('options');
+  const preview = byId('preview');
+  let count = designs[0].count;
+  const rows = [];
+
+  function inputField(title, type, placeholder) {
+    const label = document.createElement('label');
+    label.className = 'field';
+    label.append(title);
+    const input = document.createElement('input');
+    input.type = type;
+    input.placeholder = placeholder;
+    label.append(input);
+    return { label, input };
+  }
+
+  for (let n = 1; n <= Math.max(...designs.map(design => design.count)); n++) {
+    const group = document.createElement('fieldset');
+    group.className = 'nominee';
+    const legend = document.createElement('legend');
+    legend.textContent = 'Nominee ' + n;
+    const name = inputField('Name', 'text', 'Nominee name');
+    const gif = inputField('GIF URL', 'url', 'https://');
+    group.append(legend, name.label, gif.label);
+    byId('nominees').append(group);
+    rows.push({ group, name: name.input, gif: gif.input });
+  }
+
+  for (const design of designs) {
+    const label = document.createElement('label');
+    label.className = 'option';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'size';
+    radio.value = design.count;
+    const number = document.createElement('span');
+    number.className = 'count';
+    number.textContent = design.count;
+    const name = document.createElement('span');
+    name.className = 'design';
+    name.textContent = design.name;
+    label.append(radio, number, name);
+    options.append(label);
+  }
+
+  function clearFeedback() {
+    byId('status-top').textContent = '';
+    byId('status-end').textContent = '';
+  }
+
+  function showMonogram(img) {
+    if (img.dataset.monogram || !preview.contains(img)) return;
+    img.dataset.monogram = 'true';
+    const figure = img.closest('figure');
+    const index = Array.from(figure.parentElement.children).indexOf(figure);
+    const row = rows[index];
+    const name = row.name.value.trim() || (row.gif.value.trim() ? '' : figure.querySelector('figcaption').textContent);
+    const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => Array.from(part)[0]).join('').toLocaleUpperCase();
+    const canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 320;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const style = getComputedStyle(img);
+    const colour = style.getPropertyValue(['--ls-a', '--ls-b', '--ls-c'][index % 3]).trim() || '#61715f';
+    const wash = ctx.createLinearGradient(0, 0, 400, 320);
+    wash.addColorStop(0, colour);
+    wash.addColorStop(1, '#292828');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, 400, 320);
+    ctx.strokeStyle = 'rgba(255,245,209,.24)';
+    ctx.lineWidth = 1;
+    for (const x of [-96, 496]) {
+      ctx.beginPath();
+      ctx.arc(x, 160, 200, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#fff4dd';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 87px Georgia, serif';
+    ctx.fillText(initials, 200, 153, 220);
+    ctx.fillRect(182, initials ? 207 : 160, 36, 2);
+    img.title = row.gif.value.trim() ? 'Portrait unavailable in preview' : 'Preview monogram';
+    img.src = canvas.toDataURL();
+  }
+
+  preview.addEventListener('error', event => {
+    if (event.target.matches('.ls-nominees img')) showMonogram(event.target);
+  }, true);
+
+  function update() {
+    const values = {
+      award: byId('award').value,
+      author: byId('author').value,
+      profile: byId('profile').value,
+      reply: byId('reply').value,
+      nominees: rows.slice(0,count).map(row => ({ name: row.name.value, gif: row.gif.value }))
+    };
+    preview.innerHTML = render(count, values, true);
+    preview.querySelectorAll('.ls-nominees img:not([src])').forEach(showMonogram);
+    code.value = render(count, values, false);
+    clearFeedback();
+  }
+
+  function useCount(n) {
+    count = designs.some(design => design.count === n) ? n : designs[0].count;
+    for (const input of options.querySelectorAll('input')) input.checked = Number(input.value) === count;
+    rows.forEach(({group}, i) => { group.hidden = i >= count; });
+    update();
+  }
+
+  options.addEventListener('change', event => {
+    useCount(Number(event.target.value));
+    history.replaceState(null, '', '#' + count);
+  });
+  window.addEventListener('hashchange', () => useCount(Number(location.hash.slice(1))));
+  fields.addEventListener('submit', event => event.preventDefault());
+  fields.addEventListener('input', update);
+
+  byId('theme').addEventListener('change', event => {
+    if (event.target.value === 'auto') document.documentElement.removeAttribute('color-mode');
+    else document.documentElement.setAttribute('color-mode', event.target.value);
+  });
+
+  for (const control of document.querySelectorAll('.jump')) {
+    control.addEventListener('click', () => {
+      const heading = byId(control.dataset.target);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  for (const button of document.querySelectorAll('.copy-post')) {
+    button.addEventListener('click', async () => {
+      clearFeedback();
+      const status = byId(button.classList.contains('copy-end') ? 'status-end' : 'status-top');
+      try {
+        await navigator.clipboard.writeText(code.value);
+        status.textContent = 'Posting code copied.';
+      } catch {
+        byId('code-box').open = true;
+        code.focus();
+        code.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) {
+          status.textContent = 'Posting code copied.';
+          button.focus();
+        } else {
+          byId('status-end').textContent = 'Posting code selected. Use Copy on your device.';
+        }
+      }
+    });
+  }
+  useCount(Number(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>
