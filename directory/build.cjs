@@ -117,6 +117,14 @@ for (const [id, name, type, edition, file, aliases] of [
   add(id, { name }, type, edition, source, 0, aliases);
 }
 
+const shortlistSource = 'leafie-awards/leafie-shortlist-forum-masterpost.txt';
+for (const [index, row] of parse(read(shortlistSource)).entries()) {
+  const count = (row.code.match(/<img\b/gi) || []).length;
+  if (!count) throw new Error('Missing nominee portraits in ' + row.name);
+  add('leafie-awards', row, 'Thread', 'Normal', shortlistSource, index,
+    ['shortlist', 'award nominees', count + ' nominees', count + ' GIFs']);
+}
+
 const alphabetical = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
 const ordered = Array.from(groups.values()).sort(alphabetical);
 const catalogue = { groups: ordered };

@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 const files = new Set([
   'directory/index.html', 'directory/style.css', 'directory/app.js',
   'directory/source.js', 'directory/botanical.svg', 'directory/catalogue.json',
+  'leafie-awards/leafie-shortlist-editor.html', 'leafie-awards/shortlist-markup.js',
   'forum-posts/characters/character-directory-v2-preview.html',
   'forum-posts/directory/template-directory-preview.html',
 ]);

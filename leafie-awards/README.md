@@ -34,3 +34,10 @@ Rebuild from the repository root: `node leafie-awards/build.cjs`, `node leafie-a
 - [Encore forum masterpost](leafie-encore-forum-masterpost.txt)
 
 Build with `node leafie-awards/build-encore.cjs`. The shared stylesheet is `leafie-encore-standalone-v1.css`.
+
+## Award shortlists
+
+Choose a shortlist for 4, 5, 7 or 9 nominees. Enter the award category, each nominee's name and GIF, and your thread reply.
+
+- [Open the shortlist editor and copy your posting code](https://lexdoescodingnow.github.io/templates/leafie-awards/leafie-shortlist-editor.html)
+- [Forum masterpost with all four shortlists](leafie-shortlist-forum-masterpost.txt)
