@@ -32,4 +32,4 @@ The [standalone stylesheet repair](forum-posts/STYLESHEET-REPAIR.md) updates Bob
 
 ## Maintaining the directory
 
-After adding or renaming a template in a collection masterpost, run `node directory/build.cjs` and commit the updated `directory/catalogue.json` alongside the source. The directory reads posting code directly from the masterposts and standalone snippets.
+After adding or renaming a template in a collection masterpost, run `node directory/build.cjs` and commit the updated `directory/catalogue.json` alongside the source. To refresh the live site, run `node directory/pages.cjs PATH_TO_GH_PAGES_WORKTREE`, then commit and push the copied files on `gh-pages`. The directory reads posting code directly from the masterposts and standalone snippets.
