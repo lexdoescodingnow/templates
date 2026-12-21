@@ -1,0 +1,500 @@
+@font-face {
+  font-family: "Bramble Sans";
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/dm-sans:vf@5.2.6/latin-wght-normal.woff2") format("woff2");
+}
+.bramble-v1 {
+  --bb-a: rgb(var(--mgrgb1, 134, 67, 176));
+  --bb-b: rgb(var(--mgrgb2, 204, 50, 113));
+  --bb-c: rgb(var(--mgrgb3, 232, 81, 80));
+  --bb-ink: #2b1d30;
+  --bb-sub: #6c5c71;
+  --bb-face: #fffdfd;
+  --bb-line: #27122a1a;
+  --bb-shade: #30132f21;
+  --bb-depth: #321530;
+  --bb-accent: color-mix(in srgb, var(--bb-a) 63%, var(--bb-ink));
+  --bb-blush: color-mix(in srgb, var(--bb-b) 68%, var(--bb-ink));
+  --bb-tip: color-mix(in srgb, var(--bb-c) 66%, var(--bb-ink));
+  --bb-grape: color-mix(in srgb, var(--bb-a) 39%, var(--bb-depth));
+  --bb-berry: color-mix(in srgb, var(--bb-b) 39%, var(--bb-depth));
+  --bb-coral: color-mix(in srgb, var(--bb-c) 39%, var(--bb-depth));
+  --bb-wash: linear-gradient(112deg, var(--bb-a), var(--bb-b) 56%, var(--bb-c));
+  --bb-fill: linear-gradient(112deg, var(--bb-grape), var(--bb-berry) 62%, var(--bb-coral));
+  --bb-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 28C10 24 1 17.5 1 10A8.4 8.4 0 0 1 16 4.7A8.4 8.4 0 0 1 31 10C31 17.5 22 24 16 28Z'/%3E%3C/svg%3E");
+  --bb-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 38'%3E%3Cpath d='M17.7 10C11.3 10.2 8 7 7.7 2.7C14 2 17.3 5.8 17.7 10ZM19 10C19 4.7 23 1 29 .8C28.3 6.4 24.7 10 19 10Z'/%3E%3Cpath fill-rule='evenodd' d='M18 14C8.7 5.5-1 13.4 2 21.3A7 7 0 0 0 7.7 26.1A6.8 6.8 0 0 0 13 32.2C15 37.2 21 37.2 23 32.2A6.8 6.8 0 0 0 28.3 26.1A7 7 0 0 0 34 21.3C37 13.4 27.3 5.5 18 14ZM18 20C14 15.9 10.3 20.7 13.9 24.2L18 27.6L22.1 24.2C25.7 20.7 22 15.9 18 20Z'/%3E%3C/svg%3E");
+  --bb-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.4 9.7 20.8 2.6Q22.3 2.1 21.8 3.7L15 22 11 13 2.4 9.7ZM11 13 21 3' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: light;
+  container: bramble / inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 386px);
+  min-width: 0;
+  margin: 24px auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 32px;
+  color: var(--bb-ink);
+  background: var(--bb-face);
+  box-shadow: 0 14px 38px -14px var(--bb-shade), 0 0 0 1px color-mix(in srgb, var(--bb-b) 15%, var(--bb-line));
+  font: 450 15px/1.46 "Bramble Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.015em;
+  text-align: center;
+  text-transform: none;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@supports (color: oklch(from red l c h)) {
+  .bramble-v1 {
+    --bb-grape: oklch(from var(--bb-a) clamp(.38, l, .515) c h);
+    --bb-berry: oklch(from var(--bb-b) clamp(.38, l, .545) c h);
+    --bb-coral: oklch(from var(--bb-c) clamp(.38, l, .535) c h);
+    --bb-accent: oklch(from var(--bb-a) clamp(.4, l, .475) c h);
+    --bb-blush: oklch(from var(--bb-b) clamp(.4, l, .475) c h);
+    --bb-tip: oklch(from var(--bb-c) clamp(.4, l, .475) c h);
+  }
+}
+html[color-mode="dark"] .bramble-v1 {
+  --bb-ink: #fff7fc; --bb-sub: #ccbecd; --bb-face: #211b27;
+  --bb-line: #fff1ff22; --bb-shade: #05000a57;
+  --bb-accent: color-mix(in srgb, var(--bb-a) 43%, white);
+  --bb-blush: color-mix(in srgb, var(--bb-b) 43%, white);
+  --bb-tip: color-mix(in srgb, var(--bb-c) 43%, white);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme:dark) {
+  html:not([color-mode="light"], [color-mode="dark"]) .bramble-v1 {
+    --bb-ink: #fff7fc; --bb-sub: #ccbecd; --bb-face: #211b27;
+    --bb-line: #fff1ff22; --bb-shade: #05000a57;
+    --bb-accent: color-mix(in srgb, var(--bb-a) 43%, white);
+    --bb-blush: color-mix(in srgb, var(--bb-b) 43%, white);
+    --bb-tip: color-mix(in srgb, var(--bb-c) 43%, white);
+    color-scheme: dark;
+  }
+}
+.bramble-v1, .bramble-v1 *, .bramble-v1::before, .bramble-v1::after, .bramble-v1 *::before, .bramble-v1 *::after {
+  box-sizing: border-box;
+}
+.bramble-v1 :where(div,span) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.bramble-v1 img {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.bramble-v1 .bb1-bar {
+  order: -3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 19px 5% 14px;
+}
+.bramble-v1 .bb1-bar span {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: color-mix(in srgb, var(--bb-a) 26%, var(--bb-ink));
+  font-size: 22px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.062em;
+}
+.bramble-v1 .bb1-bar span::before {
+  content: "";
+  width: 28px;
+  height: 30px;
+  background: var(--bb-wash);
+  mask: var(--bb-logo) center/contain no-repeat;
+}
+.bramble-v1 .bb1-bar::after, .bramble-v1.bb1-comms .bb1-bar::before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  justify-self: end;
+  background: var(--bb-ink);
+}
+.bramble-v1::after {
+  content: "";
+  width: 26%;
+  height: 4px;
+  margin: 16px auto 10px;
+  background: var(--bb-ink);
+  opacity: .78;
+  border-radius: 8px;
+}
+.bramble-v1 > br, .bramble-v1 :where(.bb1-pair, .bb1-person, .bb1-contact, .bb1-flow, .bb1-messages, .bb1-bar) > br {
+  display: none;
+}
+@font-face {
+  font-family: "Bramble Display";
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/fraunces:vf@5.2.6/latin-wght-italic.woff2") format("woff2");
+}
+.bramble-v1.bb1-match {
+  background:
+    radial-gradient(ellipse 78% 56% at -3% 45%, rgba(var(--mgrgb1,134,67,176),.22), transparent),
+    radial-gradient(ellipse 70% 60% at 106% 33%, rgba(var(--mgrgb3,232,81,80),.24), transparent),
+    linear-gradient(170deg, rgba(var(--mgrgb2,204,50,113),.06), rgba(var(--mgrgb2,204,50,113),.12) 50%, transparent 86%),
+    var(--bb-face);
+}
+.bramble-v1.bb1-match .bb1-bar::after {
+  opacity: .75;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-width='1.8' d='M6 6L18 18M6 18 18 6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1 .bb1-headline {
+  order: -2;
+  position: relative;
+  margin: 4% 7% 0;
+  color: color-mix(in srgb, var(--bb-b) 32%, var(--bb-ink));
+  font: italic 650 clamp(26px, 13.3cqi, 52px)/1.12 "Bramble Display", Georgia, serif;
+  letter-spacing: -.055em;
+  transform: rotate(-4deg);
+  text-wrap: balance;
+}
+.bramble-v1 .bb1-headline::after {
+  content: "";
+  position: absolute;
+  bottom: -11%;
+  right: 7%;
+  width: 51%;
+  height: 3.6cqi;
+  background: var(--bb-wash);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16'%3E%3Cpath d='M1 13Q82 -5 185 6Q203 9 196 11Q115 6 65 11Q16 17 1 13M114 11Q162 10 179 15Q153 13 114 14Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1 .bb1-pair {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12% 0 9%;
+}
+.bramble-v1 .bb1-pair::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: -18cqi 0 -10cqi;
+  background: var(--bb-wash);
+  opacity: .8;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 386 324'%3E%3Cg fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M-8 87Q41 79 34 53C30 37 13 43 21 58C4 53 2 69 18 70Q36 71 54 50M396 261Q368 285 354 284C329 281 357 261 353 289Q349 308 330 312M86 48L78 36M76 50 64 45M320 35 328 21M328 40 342 35M60 282 50 296M68 288 65 302'/%3E%3C/g%3E%3Cpath d='M37 0Q38 15 51 16Q38 17 37 33Q35 17 23 16Q35 15 37 0M348 42Q351 63 368 64Q351 65 348 85Q346 65 328 64Q346 63 348 42M22 235Q24 249 36 250Q24 251 22 267Q20 251 8 250Q20 249 22 235M268 282Q270 297 283 298Q270 300 268 315Q266 299 253 298Q266 297 268 282M201 44Q202 52 210 53Q202 54 201 63Q200 54 192 53Q200 52 201 44'/%3E%3Ccircle cx='17' cy='10' r='3'/%3E%3Ccircle cx='363' cy='35' r='3'/%3E%3Ccircle cx='19' cy='221' r='3'/%3E%3Ccircle cx='286' cy='312' r='3'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.bramble-v1 .bb1-person {
+  position: relative;
+  display: grid;
+  align-content: end;
+  width: 41%;
+  min-height: 53cqi;
+  overflow: hidden;
+  border: clamp(3px, 1.1cqi, 5px) solid color-mix(in srgb, white 80%, var(--bb-a));
+  border-radius: 5.5cqi;
+  box-shadow: 0 10px 22px -7px #43173142, 0 0 0 1px rgba(var(--mgrgb1,134,67,176),.18);
+  background: var(--bb-fill);
+  transform: rotate(-4deg);
+}
+.bramble-v1 .bb1-person:has(~ .bb1-person img[src]:not([src=""])) {
+  transform: rotate(-9deg) translateY(-1cqi);
+}
+.bramble-v1 .bb1-person:has(img[src]:not([src=""])) ~ .bb1-person {
+  border-color: color-mix(in srgb, white 80%, var(--bb-c));
+  transform: rotate(9deg) translateY(1cqi);
+  margin-left: -3%;
+  box-shadow: 0 10px 22px -7px #43173142, 0 0 0 1px rgba(var(--mgrgb3,232,81,80),.18);
+}
+.bramble-v1 .bb1-person img {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+}
+.bramble-v1 .bb1-person span {
+  position: relative;
+  padding: 11cqi 8% 3.7cqi;
+  background: linear-gradient(transparent, #160e21c9);
+  color: #fff;
+  font-weight: 760;
+  font-size: clamp(13px, 4.8cqi, 19px);
+  letter-spacing: -.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #1a07177d;
+}
+.bramble-v1 .bb1-person:has(~ .bb1-person img[src]:not([src=""])) span {
+  padding-inline: 5% 23%;
+}
+.bramble-v1 .bb1-person span:empty,
+.bramble-v1 .bb1-person img[src=""],
+.bramble-v1 .bb1-person:not(:has(img[src]:not([src=""]))),
+.bramble-v1 .bb1-pair:not(:has(img[src]:not([src=""]))) {
+  display: none;
+}
+.bramble-v1 .bb1-pair:not(:has(img[src]:not([src=""]))) + .bb1-headline {margin-bottom: 8%}
+.bramble-v1 .bb1-link {display: none}
+.bramble-v1 .bb1-person:has(img[src]:not([src=""])) ~ .bb1-person:has(img[src]:not([src=""])) ~ .bb1-link {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 14cqi;
+  height: 14cqi;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 16px #45102e30;
+}
+.bramble-v1 .bb1-link::before {
+  content: "";
+  width: 60%;
+  height: 60%;
+  background: var(--bb-wash);
+  mask: var(--bb-heart) center/contain no-repeat;
+}
+.bramble-v1 .bb1-caption {
+  color: var(--bb-sub);
+  padding: 0 8%;
+  font-size: 15px;
+  font-weight: 540;
+}
+.bramble-v1 .bb1-action {
+  margin: 5% 10% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 8px;
+  color: white;
+  font-weight: 730;
+  font-size: 16px;
+  letter-spacing: -.025em;
+  background: var(--bb-fill);
+  box-shadow: 0 8px 18px -6px rgba(var(--mgrgb2,204,50,113),.43);
+  border-radius: 99px;
+}
+.bramble-v1 .bb1-action::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--bb-plane) center/contain no-repeat;
+}
+.bramble-v1 .bb1-again {
+  color: var(--bb-sub);
+  margin: 4.6% auto 1%;
+  font-size: 14px;
+  font-weight: 680;
+}
+.bramble-v1.bb1-comms {
+  --bb-header: linear-gradient(105deg, rgba(var(--mgrgb1,134,67,176),.10), rgba(var(--mgrgb2,204,50,113),.06), rgba(var(--mgrgb3,232,81,80),.1));
+  background: linear-gradient(165deg, rgba(var(--mgrgb2,204,50,113),.05), transparent 35%),
+    var(--bb-face);
+}
+.bramble-v1.bb1-comms .bb1-bar {
+  background: var(--bb-header);
+}
+.bramble-v1.bb1-comms .bb1-bar::before {
+  justify-self: start;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 4 7.5 12 15.5 20' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1.bb1-comms .bb1-bar::after {
+  mask: radial-gradient(circle, black 1.7px,transparent 2.2px) left center/33.33% 100% repeat-x;
+}
+.bramble-v1 .bb1-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 6% 16px;
+  text-align: left;
+  background: var(--bb-header);
+  border-bottom: 1px solid var(--bb-line);
+}
+.bramble-v1 .bb1-contact img {
+  flex: none;
+  width: clamp(42px,14cqi,55px);
+  height: clamp(42px,14cqi,55px);
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--bb-wash);
+  border: 2px solid var(--bb-face);
+  box-shadow: 0 2px 7px var(--bb-shade);
+}
+.bramble-v1 .bb1-contact img[src=""], .bramble-v1 .bb1-contact img:not([src]) {display: none}
+.bramble-v1 .bb1-name {
+  font-size: 19px;
+  font-weight: 780;
+  letter-spacing: -.04em;
+  line-height: 1.23;
+}
+.bramble-v1 .bb1-status {
+  margin-top: 3px;
+  color: var(--bb-sub);
+  font-size: 12px;
+  font-weight: 510;
+}
+.bramble-v1 .bb1-status::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 1px;
+  margin-right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bb-blush);
+}
+.bramble-v1 .bb1-status[data-online]::before {background: #22a571}
+.bramble-v1 .bb1-video {
+  flex: none;
+  margin-left: auto;
+  width: 25px;
+  height: 25px;
+  background: var(--bb-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' stroke='black' stroke-width='1.9' stroke-linejoin='round' fill='none'%3E%3Crect x='2' y='6' width='15' height='14' rx='4'/%3E%3Cpath d='M17 11 23 7Q24 6.6 24 8V18Q24 19.4 23 19L17 15'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1 .bb1-matched {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px auto 0;
+  padding: 6px 13px;
+  max-width: 90%;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--bb-blush);
+  background: rgba(var(--mgrgb2,204,50,113),.08);
+}
+.bramble-v1 .bb1-matched::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  background: var(--bb-wash);
+  mask: var(--bb-heart) center/contain no-repeat;
+}
+.bramble-v1 .bb1-time, .bramble-v1 .bb1-read {
+  font-size: 11px;
+  font-weight: 510;
+  color: var(--bb-sub);
+  letter-spacing: 0;
+}
+.bramble-v1 .bb1-time {margin: 13px 6% 0}
+.bramble-v1 .bb1-flow {
+  margin: 15px 5% 0;
+  text-align: left;
+}
+.bramble-v1 .bb1-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.bramble-v1 .bb1-messages ~ .bb1-messages {margin-top: 12px}
+.bramble-v1 .bb1-out {align-items: flex-end}
+.bramble-v1 .bb1-messages > p {
+  margin: 0;
+  padding: 10px 15px;
+  text-align: left;
+  text-indent: 0;
+  width: fit-content;
+  min-width: 0;
+  max-width: 82%;
+  background: color-mix(in srgb, var(--bb-a) 7%, color-mix(in srgb, var(--bb-face) 95%, var(--bb-ink)));
+  color: var(--bb-ink);
+  border: 0;
+  border-radius: 19px 19px 19px 5px;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.44;
+  letter-spacing: -.01em;
+  white-space: normal;
+}
+.bramble-v1 .bb1-out > p {
+  --bb-accent: color-mix(in srgb, var(--bb-a) 16%, white);
+  --bb-blush: color-mix(in srgb, var(--bb-b) 16%, white);
+  --bb-tip: color-mix(in srgb, var(--bb-c) 16%, white);
+  border-radius: 19px 19px 5px 19px;
+  background: var(--bb-fill);
+  color: white;
+}
+.bramble-v1 .bb1-messages > p:empty {display: none}
+.bramble-v1 .bb1-messages :is(b,strong,i,em,u) {
+  color: var(--bb-accent);
+  background: linear-gradient(110deg, var(--bb-accent), var(--bb-blush), var(--bb-tip));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: inherit;
+}
+.bramble-v1 .bb1-messages :is(b,strong) {font-weight: 780}
+.bramble-v1 .bb1-messages :is(i,em) {
+  font-style: italic;
+  background-image: linear-gradient(110deg, var(--bb-tip), var(--bb-blush), var(--bb-accent));
+}
+.bramble-v1 .bb1-messages u {text-decoration: underline var(--bb-blush); text-underline-offset: 2px}
+.bramble-v1 .bb1-messages a {color: inherit; text-decoration: underline}
+.bramble-v1 .bb1-read {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  margin: 5px 6% 0;
+}
+.bramble-v1 .bb1-read::before {
+  content: "";
+  width: 16px;
+  height: 14px;
+  background: var(--bb-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 6L5 10 12 2M8.5 8.5 10 10 17 2' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1 .bb1-flow:has(.bb1-in:last-child) + .bb1-read {justify-content: flex-start}
+.bramble-v1 .bb1-compose {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 19px 5% 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--bb-line);
+  position: relative;
+}
+.bramble-v1 .bb1-compose::before {
+  content: "";
+  flex: none;
+  width: 25px;
+  height: 25px;
+  background: var(--bb-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='1.8' fill='none'%3E%3Cpath d='M6 6.5 8 3.5H16L18 6.5H19Q22 6.5 22 10V17Q22 20.5 18 20.5H6Q2 20.5 2 17V10Q2 6.5 5 6.5Z' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.bramble-v1 .bb1-compose span {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--bb-line);
+  border-radius: 32px;
+  color: var(--bb-sub);
+  background: rgba(var(--mgrgb1,134,67,176),.04);
+  text-align: left;
+  font-size: 14px;
+}
+.bramble-v1 .bb1-compose::after {
+  content: "";
+  width: 41px;
+  height: 41px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.4 9.7 20.8 2.6Q22.3 2.1 21.8 3.7L15 22 11 13 2.4 9.7ZM11 13 21 3' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 47% 52% / 19px 19px no-repeat, var(--bb-fill);
+  border-radius: 50%;
+}
