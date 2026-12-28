@@ -146,7 +146,7 @@
   function openDesign(group, item, view, opener) {
     manual = false;
     focusAfterClose = {group:group.id, item:item.id, control:opener?.dataset.action || "preview"};
-    navigate({group:group.id, design:item.id, view:view === "code" ? "code" : ""}, false, {directoryModal:true});
+    navigate({group:group.id, design:item.id, view:view === "code" ? "code" : ""}, false, {directoryModal:true, returnGroup:route.group});
   }
   function makeRow(group, item, showContext = false) {
     const row = el("li", "design-row"), name = button("design-name", item.name);
@@ -282,7 +282,7 @@
       if (code && legacyCopy(code)) return copied(b, item);
       manual = true;
       if (!dialog.open) focusAfterClose = {group:group.id, item:item.id, control:"copy"};
-      navigate({group:group.id, design:item.id, view:"code"}, dialog.open, dialog.open ? history.state : {directoryModal:true});
+      navigate({group:group.id, design:item.id, view:"code"}, dialog.open, dialog.open ? history.state : {directoryModal:true, returnGroup:route.group});
     }
   }
   function previewHTML(markup) {
@@ -295,7 +295,11 @@
   }
   function closeViewer() {
     manual = false;
-    if (route.design && history.state?.directoryModal) history.back();
+    if (route.group === "bramble" && route.design) {
+      // Close immediately even when the embedded preview has its own history.
+      const group = history.state?.returnGroup ?? route.group;
+      navigate({group, design:"", view:""}, true, null);
+    } else if (route.design && history.state?.directoryModal) history.back();
     else if (route.design) navigate({design:"", view:""}, true);
     else if (dialog.open) dialog.close();
   }
