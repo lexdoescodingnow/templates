@@ -333,7 +333,7 @@
         output.replaceChildren(el("p", "", note), area);
         if (manual) { area.focus(); area.select(); }
       } else {
-        const frame = el("iframe");
+        let frame = el("iframe");
         frame.title = item.name + " template preview";
         frame.setAttribute("sandbox", "allow-scripts");
         frame.referrerPolicy = "no-referrer";
@@ -344,7 +344,12 @@
           const fields = Bramble.editor(item.id, snippet(parsed, item), markup => {
             clearTimeout(previewTimer);
             previewTimer = setTimeout(() => {
-              if (frame.isConnected) frame.srcdoc = previewHTML(markup);
+              if (!frame.isConnected) return;
+              // Replacing the frame avoids adding a history entry for each edit.
+              const refreshed = frame.cloneNode(false);
+              refreshed.srcdoc = previewHTML(markup);
+              frame.replaceWith(refreshed);
+              frame = refreshed;
             }, 180);
           });
           output.prepend(fields);
