@@ -1,6 +1,6 @@
 # Lex’s template collection
 
-**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** to browse by flavour, find either character, preview a design and copy its JCink posting code. The directory includes ship collections, the Leafie Awards, iMessage, FaceTime, Petal and Traitors.
+**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** to browse by flavour, find either character, preview a design and copy its JCink posting code. The directory includes ship collections, the Leafie Awards, [Bramble Match and Chat](https://lexdoescodingnow.github.io/templates/directory/#group=bramble), iMessage, FaceTime, Petal and Traitors. It opens in dark mode and remembers your theme on this device. In a Bramble preview, expand the edit fields to customise the post before copying.
 
 [Collection masterposts](forum-posts/README.md) · [Download the complete forum-post pack](forum-posts.zip) · [Corrections and verification](forum-posts/AUDIT.md)
 

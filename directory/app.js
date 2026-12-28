@@ -39,7 +39,16 @@
   const pending = new Map();
   let groups = [], listed = [], activeGroup = null, activeDetail = null;
   let route = {}, renderToken = 0, searchLimit = 60, toastTimer, focusAfterClose = null;
-  let manual = false, darkPreview = false;
+  let manual = false;
+  const root = document.documentElement;
+  let darkPreview = root.dataset.theme === "dark";
+  $("site-theme").onclick = () => {
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = theme;
+    darkPreview = theme === "dark";
+    document.querySelector('meta[name="theme-color"]').content = darkPreview ? "#121b19" : "#f8f6ef";
+    try { localStorage.setItem("leaf-archive-theme", theme); } catch {}
+  };
   const dialog = $("viewer");
 
   function readRoute() {
@@ -245,22 +254,26 @@
     focused?.focus({preventScroll:true});
     return ok;
   }
+  function currentSnippet(group, item, parsed) {
+    const original = snippet(parsed, item);
+    return group.id === "bramble" && window.Bramble ? Bramble.output(item.id, original) : original;
+  }
   async function copyItem(group, item, b) {
     const already = cache.get(item.source);
     let code;
     try {
       if (already) {
-        code = snippet(already, item).code;
+        code = currentSnippet(group, item, already).code;
         if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
         else if (!legacyCopy(code)) throw Error("Manual copy");
       } else if (window.ClipboardItem && navigator.clipboard?.write) {
         const data = getSource(item.source).then(parsed => {
-          code = snippet(parsed, item).code;
+          code = currentSnippet(group, item, parsed).code;
           return new Blob([code], {type:"text/plain"});
         });
         await navigator.clipboard.write([new ClipboardItem({"text/plain":data})]);
       } else {
-        code = snippet(await getSource(item.source), item).code;
+        code = currentSnippet(group, item, await getSource(item.source)).code;
         if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
         else if (!legacyCopy(code)) throw Error("Manual copy");
       }
@@ -274,8 +287,8 @@
   }
   function previewHTML(markup) {
     const body = markup.replace(/^\s*\[dohtml\]\s*|\s*\[\/dohtml\]\s*$/gi, "");
-    const root = new URL("../", location.href).href;
-    const local = body.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/lexdoescodingnow\/templates@main\//gi, () => root);
+    const assetRoot = new URL("../", location.href).href;
+    const local = body.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/lexdoescodingnow\/templates@main\//gi, () => assetRoot);
     const theme = darkPreview ? "dark" : "light";
     const bg = darkPreview ? "#232723" : "#f3f2ed", fg = darkPreview ? "#f0efe8" : "#343832";
     return '<!doctype html><html lang="en" color-mode="' + theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><style>:root{--mgrgb1:126,141,111;--mgrgb2:166,111,130;--mgrgb3:119,140,165;color-scheme:' + theme + '}body{margin:0;padding:16px 8px;background:' + bg + ';color:' + fg + ';font:15px/1.55 Georgia,serif;overflow-wrap:break-word}</style></head><body>' + local + '</body></html>';
@@ -309,7 +322,8 @@
     output.replaceChildren(el("p", "", "Opening template…"));
     if (!dialog.open) dialog.showModal();
     try {
-      const data = snippet(await getSource(item.source), item);
+      const parsed = await getSource(item.source);
+      const data = currentSnippet(group, item, parsed);
       if (token !== renderToken || !dialog.open) return;
       if (codeMode) {
         const area = el("textarea");
@@ -325,6 +339,16 @@
         frame.referrerPolicy = "no-referrer";
         frame.srcdoc = previewHTML(data.preview || data.code);
         output.replaceChildren(frame);
+        if (group.id === "bramble" && window.Bramble) {
+          let previewTimer;
+          const fields = Bramble.editor(item.id, snippet(parsed, item), markup => {
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(() => {
+              if (frame.isConnected) frame.srcdoc = previewHTML(markup);
+            }, 180);
+          });
+          output.prepend(fields);
+        }
       }
     } catch {
       if (token !== renderToken) return;
@@ -402,7 +426,7 @@
   window.addEventListener("hashchange", () => { searchLimit = 60; manual = false; if (groups.length) render(); });
   async function init() {
     try {
-      const response = await fetch("catalogue.json");
+      const response = await fetch("catalogue.json?v=2");
       if (!response.ok) throw Error("Catalogue unavailable");
       groups = (await response.json()).groups.sort((a,b) => compare(a.name,b.name));
       for (const g of groups) {

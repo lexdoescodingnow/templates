@@ -1,0 +1,103 @@
+[align=center][H1]BRAMBLE[/H1][/align]
+
+[size=6][b]COMMS[/b][/size]
+
+[size=4][b]01 · Bramble Match[/b][/size]
+
+[dohtml]
+<div class="bramble-v1 bb1-match">
+<div class="bb1-pair">
+<div class="bb1-person"><img src="https://b.l3n.co/i/HeivTi.png" alt="" style="object-position:50% 5%"><span>Dominic</span></div>
+<div class="bb1-person"><img src="https://i.pinimg.com/736x/eb/04/bd/eb04bd06db91b8c25d5279e82c0f50f4.jpg" alt="" style="object-position:50% 5%"><span>Taein</span></div>
+<span class="bb1-link" aria-hidden="true"></span>
+</div>
+<div class="bb1-headline">It’s a match!</div>
+<div class="bb1-caption">You both swiped right.</div>
+<div class="bb1-action">Send a message</div>
+<div class="bb1-again">Keep browsing</div>
+<div class="bb1-bar"><span>Bramble</span></div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/bramble/bramble-standalone-v1.css">
+[/dohtml]
+
+[code]
+[dohtml]
+<div class="bramble-v1 bb1-match">
+<div class="bb1-pair">
+<div class="bb1-person"><img src="https://b.l3n.co/i/HeivTi.png" alt="" style="object-position:50% 5%"><span>Your name</span></div>
+<div class="bb1-person"><img src="https://i.pinimg.com/736x/eb/04/bd/eb04bd06db91b8c25d5279e82c0f50f4.jpg" alt="" style="object-position:50% 5%"><span>Their name</span></div>
+<span class="bb1-link" aria-hidden="true"></span>
+</div>
+<div class="bb1-headline">It’s a match!</div>
+<div class="bb1-caption">You both swiped right.</div>
+<div class="bb1-action">Send a message</div>
+<div class="bb1-again">Keep browsing</div>
+<div class="bb1-bar"><span>Bramble</span></div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/bramble/bramble-standalone-v1.css">
+[/dohtml]
+[/code]
+
+[size=4][b]02 · Bramble Chat[/b][/size]
+
+[dohtml]
+<div class="bramble-v1 bb1-comms">
+<div class="bb1-contact">
+<img src="https://i.pinimg.com/736x/eb/04/bd/eb04bd06db91b8c25d5279e82c0f50f4.jpg" alt="" style="object-position:50% 5%">
+<div><div class="bb1-name">Taein</div><div class="bb1-status" data-online>Online now</div></div>
+<span class="bb1-video" aria-hidden="true"></span>
+</div>
+<div class="bb1-matched">You matched today</div>
+<div class="bb1-time">9:41 PM</div>
+<div class="bb1-flow">
+<div class="bb1-messages bb1-in">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+</div>
+<div class="bb1-messages bb1-out">
+<p><b>Aliquam erat volutpat.</b></p>
+</div>
+<div class="bb1-messages bb1-in">
+<p><i>Sed do eiusmod tempor</i> incididunt ut labore et dolore magna aliqua.</p>
+</div>
+<div class="bb1-messages bb1-out">
+<p><u>Ut enim ad minim veniam.</u></p>
+</div>
+</div>
+<div class="bb1-read">Read 9:44 PM</div>
+<div class="bb1-compose" aria-hidden="true"><span>Message…</span></div>
+<div class="bb1-bar"><span>Bramble</span></div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/bramble/bramble-standalone-v1.css">
+[/dohtml]
+
+[code]
+[dohtml]
+<div class="bramble-v1 bb1-comms">
+<div class="bb1-contact">
+<img src="https://i.pinimg.com/736x/eb/04/bd/eb04bd06db91b8c25d5279e82c0f50f4.jpg" alt="" style="object-position:50% 5%">
+<div><div class="bb1-name">Their name</div><div class="bb1-status" data-online>Online now</div></div>
+<span class="bb1-video" aria-hidden="true"></span>
+</div>
+<div class="bb1-matched">You matched today</div>
+<div class="bb1-time">9:41 PM</div>
+<div class="bb1-flow">
+<div class="bb1-messages bb1-in">
+<p>[MESSAGE GOES HERE]</p>
+</div>
+<div class="bb1-messages bb1-out">
+<p>[MESSAGE GOES HERE]</p>
+</div>
+<div class="bb1-messages bb1-in">
+<p>[MESSAGE GOES HERE]</p>
+</div>
+<div class="bb1-messages bb1-out">
+<p>[MESSAGE GOES HERE]</p>
+</div>
+</div>
+<div class="bb1-read">Read 9:44 PM</div>
+<div class="bb1-compose" aria-hidden="true"><span>Message…</span></div>
+<div class="bb1-bar"><span>Bramble</span></div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/bramble/bramble-standalone-v1.css">
+[/dohtml]
+[/code]

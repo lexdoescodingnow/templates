@@ -14,6 +14,7 @@ const oldFolders = json('collection-aliases.json');
 const groupInfo = {
   'mocha-latte': { name: 'Mocha & Latte', aliases: ['Mocha', 'Latte'] },
   milk: { aliases: ['Oliver'] },
+  bramble: { name: 'Bramble', category: 'social', aliases: ['dating app', 'swipe right', 'online dating'] },
   facetime: { name: 'FaceTime', category: 'social', aliases: ['Face Time', 'video call', 'Twig'] },
   petal: { name: 'Petal', category: 'social', aliases: ['Instagram', 'social media'] },
   imessage: { name: 'iMessage', category: 'social', aliases: ['iMessage Mini', 'text messages', 'Leafie Awards'] },
