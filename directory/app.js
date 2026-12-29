@@ -254,9 +254,13 @@
     focused?.focus({preventScroll:true});
     return ok;
   }
+  function editorFor(id) {
+    if (id === "bramble") return window.Bramble;
+    if (id === "mille-feuille") return window.MilleFeuille;
+  }
   function currentSnippet(group, item, parsed) {
     const original = snippet(parsed, item);
-    return group.id === "bramble" && window.Bramble ? Bramble.output(item.id, original) : original;
+    return editorFor(group.id)?.output(item.id, original) || original;
   }
   async function copyItem(group, item, b) {
     const already = cache.get(item.source);
@@ -295,7 +299,7 @@
   }
   function closeViewer() {
     manual = false;
-    if (route.group === "bramble" && route.design) {
+    if (editorFor(route.group) && route.design) {
       // Close immediately even when the embedded preview has its own history.
       const group = history.state?.returnGroup ?? route.group;
       navigate({group, design:"", view:""}, true, null);
@@ -343,9 +347,10 @@
         frame.referrerPolicy = "no-referrer";
         frame.srcdoc = previewHTML(data.preview || data.code);
         output.replaceChildren(frame);
-        if (group.id === "bramble" && window.Bramble) {
+        const editor = editorFor(group.id);
+        if (editor) {
           let previewTimer;
-          const fields = Bramble.editor(item.id, snippet(parsed, item), markup => {
+          const fields = editor.editor(item.id, snippet(parsed, item), markup => {
             clearTimeout(previewTimer);
             previewTimer = setTimeout(() => {
               if (!frame.isConnected) return;
@@ -435,7 +440,7 @@
   window.addEventListener("hashchange", () => { searchLimit = 60; manual = false; if (groups.length) render(); });
   async function init() {
     try {
-      const response = await fetch("catalogue.json?v=2");
+      const response = await fetch("catalogue.json?v=3");
       if (!response.ok) throw Error("Catalogue unavailable");
       groups = (await response.json()).groups.sort((a,b) => compare(a.name,b.name));
       for (const g of groups) {
