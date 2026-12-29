@@ -216,6 +216,10 @@ footer nav { display: flex; gap: 8px 19px; flex-wrap: wrap; }
   .site-theme span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 }
 
+.mf-edit .mf-wide { grid-column: 1 / -1; }
+.mf-edit small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.mf-edit .bramble-fields label[hidden] { display: none; }
+.mf-edit .bramble-fields select { width: 100%; min-width: 0; }
 .bramble-edit { margin-bottom: 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
 .bramble-edit summary { cursor: pointer; padding: 11px 14px; font-size: 14px; font-weight: 600; }
 .bramble-edit summary:hover { color: var(--berry); }

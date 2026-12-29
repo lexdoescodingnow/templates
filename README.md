@@ -1,6 +1,6 @@
 # Lex’s template collection
 
-**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** to browse by flavour, find either character, preview a design and copy its JCink posting code. The directory includes ship collections, the Leafie Awards, [Bramble Match and Chat](https://lexdoescodingnow.github.io/templates/directory/#group=bramble), iMessage, FaceTime, Petal and Traitors. It opens in dark mode and remembers your theme on this device. In a Bramble preview, expand the edit fields to customise the post before copying.
+**[Open the template directory](https://lexdoescodingnow.github.io/templates/directory/)** to browse by flavour, find either character, preview a design and copy its JCink posting code. The directory includes ship collections, the Leafie Awards, [Bramble Match and Chat](https://lexdoescodingnow.github.io/templates/directory/#group=bramble), iMessage, FaceTime, [Mille-feuille](https://lexdoescodingnow.github.io/templates/directory/#group=mille-feuille), Petal and Traitors. It opens in dark mode and remembers your theme on this device. Expand the edit fields in a Bramble or Mille-feuille preview to customise the post before copying.
 
 [Collection masterposts](forum-posts/README.md) · [Download the complete forum-post pack](forum-posts.zip) · [Corrections and verification](forum-posts/AUDIT.md)
 
@@ -31,5 +31,7 @@ The [standalone stylesheet repair](forum-posts/STYLESHEET-REPAIR.md) updates Bob
 [Lychee · Orchard Glass](lychee/README.md) includes five threads, five comms and five buds for Jinho & Suho. [Editable preview](lychee/lychee-collection-preview.html) · [Forum masterpost](forum-posts/lychee-forum-masterpost.txt)
 
 ## Maintaining the directory
+
+For Mille-feuille, edit `mille-feuille/editor.js` and run `node mille-feuille/build.cjs` to refresh both snippets and their masterpost.
 
 After adding or renaming a template in a collection masterpost, run `node directory/build.cjs` and commit the updated `directory/catalogue.json` alongside the source. To refresh the live site, run `node directory/pages.cjs PATH_TO_GH_PAGES_WORKTREE`, then commit and push the copied files on `gh-pages`. The directory reads posting code directly from the masterposts and standalone snippets.

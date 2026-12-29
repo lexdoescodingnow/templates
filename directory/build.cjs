@@ -18,6 +18,7 @@ const groupInfo = {
   facetime: { name: 'FaceTime', category: 'social', aliases: ['Face Time', 'video call', 'Twig'] },
   petal: { name: 'Petal', category: 'social', aliases: ['Instagram', 'social media'] },
   imessage: { name: 'iMessage', category: 'social', aliases: ['iMessage Mini', 'text messages', 'Leafie Awards'] },
+  'mille-feuille': { name: 'Mille-feuille', category: 'resource', aliases: ['Millefeuille', 'raindrops', 'Blue Hour', 'member colours', 'member colors', 'membergroup', 'Pyxis', 'Lupus', 'Orion', 'Canis Major'] },
   traitors: { name: 'Traitors', category: 'event' },
   'leafie-awards': { name: 'Leafie Awards', category: 'event', aliases: ['Leafies', 'The Hackening'] },
 };
@@ -85,7 +86,8 @@ for (const file of files) {
     // Pear and Maple use design classes instead of section headings.
     const kind = row.code.match(/^\[dohtml\]\s*<[^>]*class="[^"]*?\b[\w]+-(thread|comms|bud)\b/i);
     const type = sections[row.section.toUpperCase()] || (kind && title(kind[1]));
-    add(id, row, type, edition, source, index);
+    const aliases = id === 'mille-feuille' ? (type === 'Comms' ? ['speech balloons', 'dialogue', 'intro', 'opening messages'] : ['group changing', 'group colour', 'group color', 'reply']) : [];
+    add(id, row, type, edition, source, index, aliases);
   }
 }
 

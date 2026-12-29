@@ -1,0 +1,70 @@
+[align=center][H1]MILLE-FEUILLE[/H1][/align]
+
+[size=6][b]COMMS[/b][/size]
+
+[size=4][b]01 · Floating Speech Bubbles[/b][/size]
+
+[dohtml]
+<div class="mf1-drops">
+<p>Can you see the lights?</p>
+<p>Wait.</p>
+<p>There they go again.</p>
+<p>Three short flashes.</p>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/mille-feuille/mille-feuille-standalone-v1.css">
+[/dohtml]
+
+[code]
+[dohtml]
+<div class="mf1-drops">
+<p>[MESSAGE GOES HERE]</p>
+<p>[MESSAGE GOES HERE]</p>
+<p>[MESSAGE GOES HERE]</p>
+<p>[MESSAGE GOES HERE]</p>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/mille-feuille/mille-feuille-standalone-v1.css">
+[/dohtml]
+[/code]
+
+[size=6][b]THREADS[/b][/size]
+
+[size=4][b]02 · Member Group Thread[/b][/size]
+
+[dohtml]
+<div class="mf1-thread">
+<div class="mf1-card">
+<div class="mf1-head">
+<div>After midnight<small>On the night shift</small></div>
+<div class="mf1-names"><span>Alex</span><span>Robin</span></div>
+</div>
+<img src="https://aescripts.com/media/author/author_media/WAINE/products/hacker-moire2.gif" alt="">
+<div class="mf1-icon"></div>
+<div class="mf1-body">
+<div class="mf1-tags"><span>Control room</span><span>02:17</span><span>Rain</span></div>
+<div class="mf1-reply">
+<p>Lorem ipsum dolor sit amet, <b>consectetur adipiscing elit</b>, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation <i>ullamco laboris</i> nisi ut aliquip ex ea commodo consequat.</p>
+<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <u>Excepteur sint occaecat</u> cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+</div></div>
+</div></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/mille-feuille/mille-feuille-standalone-v1.css">
+[/dohtml]
+
+[code]
+[dohtml]
+<div class="mf1-thread">
+<div class="mf1-card">
+<div class="mf1-head">
+<div>Thread title<small>Reply subtitle</small></div>
+<div class="mf1-names"><span>Character name</span></div>
+</div>
+<img src="https://aescripts.com/media/author/author_media/WAINE/products/hacker-moire2.gif" alt="">
+<div class="mf1-icon"></div>
+<div class="mf1-body">
+<div class="mf1-tags"><span>Location</span><span>Time</span><span>Weather</span></div>
+<div class="mf1-reply">
+<p>[TEXT GOES HERE]</p>
+</div></div>
+</div></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lexdoescodingnow/templates@main/mille-feuille/mille-feuille-standalone-v1.css">
+[/dohtml]
+[/code]
